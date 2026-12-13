@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Process with AI · Case study · Alexus Carter</title>
+  <meta name="description" content="How Alexus Carter designed and built this portfolio with Claude: the prompts, the dead ends and the decisions.">
+  <meta name="theme-color" content="#c9a8ec">
+  <meta property="og:title" content="My Process with AI · Case study · Alexus Carter">
+  <meta property="og:description" content="Designing and building this site with Claude.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+
+  <!-- Visitors with JavaScript off get a plain, stacked document. -->
+  <noscript><link rel="stylesheet" href="../css/no-js.css"></noscript>
+
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Menu bar ===================== -->
+  <header class="menu-bar">
+    <a class="menu-bar__brand" href="../index.html" aria-label="Alexus Carter, home">(AC)</a>
+    <button class="menu-bar__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span data-menu-toggle-label>(Menu)</span>
+    </button>
+    <p class="menu-bar__status">
+      <span class="menu-bar__dot" aria-hidden="true"></span>
+      Open to studio &amp; agency roles
+    </p>
+    <time class="menu-bar__clock" data-clock></time>
+  </header>
+
+  <!-- ===================== Paper menu ===================== -->
+  <nav class="menu" id="site-menu" aria-label="Main" data-menu>
+    <ol class="menu__list">
+      <li class="menu__item" style="--i: 0">
+        <a class="menu__link" href="../index.html#work">
+          <span class="menu__index label" aria-hidden="true">01</span>
+          <span class="menu__label">Work</span>
+        </a>
+      </li>
+      <li class="menu__item" style="--i: 1">
+        <a class="menu__link" href="../index.html#about">
+          <span class="menu__index label" aria-hidden="true">02</span>
+          <span class="menu__label">About</span>
+        </a>
+      </li>
+      <li class="menu__item" style="--i: 2">
+        <a class="menu__link" href="process-with-ai.html" aria-current="page">
+          <span class="menu__index label" aria-hidden="true">03</span>
+          <span class="menu__label">Process</span>
+        </a>
+      </li>
+      <li class="menu__item" style="--i: 3">
+        <a class="menu__link" href="../index.html#contact">
+          <span class="menu__index label" aria-hidden="true">04</span>
+          <span class="menu__label">Contact</span>
+        </a>
+      </li>
+    </ol>
+
+    <div class="menu__aside">
+      <h2 class="menu__heading label">(Elsewhere)</h2>
+      <a class="menu__aside-link" href="#">LinkedIn ↗</a>
+      <a class="menu__aside-link" href="#">GitHub ↗</a>
+      <a class="menu__aside-link" href="#">Résumé (PDF) ↗</a>
+      <a class="menu__aside-link menu__aside-link--email" href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </nav>
+
+  <!-- ===================== The case study sheet ===================== -->
+  <div class="desktop" data-desktop>
+    <main class="page page--case" id="main">
+
+      <nav class="case-nav label" aria-label="Case studies">
+        <a class="case-nav__close" href="../index.html#work">← (Close)</a>
+        <p class="case-nav__count">Case study 02/02</p>
+        <a class="case-nav__next" href="low-end.html">(Next: Low End →)</a>
+      </nav>
+
+      <article class="case" aria-labelledby="case-title">
+        <header class="case-header">
+          <h1 class="case-header__title" id="case-title">My Process with AI</h1>
+          <dl class="case-header__meta">
+            <div>
+              <dt class="label">(Role)</dt>
+              <dd>Design direction, front-end development</dd>
+            </div>
+            <div>
+              <dt class="label">(Year)</dt>
+              <dd>2026</dd>
+            </div>
+            <div>
+              <dt class="label">(Stack)</dt>
+              <dd>Claude, Figma, HTML, CSS, JavaScript</dd>
+            </div>
+            <div>
+              <dt class="label">(Link)</dt>
+              <dd><a href="../index.html">You’re on it ↗</a></dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure class="case-cover">
+          <div class="case-cover__frame">
+            <img class="case-cover__media" src="../assets/process/home-windows.webp" alt="The finished homepage: the work and contact windows open over the desk of objects" width="1440" height="900">
+          </div>
+          <figcaption class="case-cover__caption label">(Version B) The homepage, with the work and contact windows open.</figcaption>
+        </figure>
+
+        <!-- (01) Overview -->
+        <section class="case-section case-overview" aria-labelledby="overview-title">
+          <h2 class="case-section__label label" id="overview-title">(01) Overview</h2>
+          <p class="case-overview__statement">I designed and built this portfolio with Claude as a collaborator. I kept a log of every prompt, dead end and decision, and every call stayed mine.</p>
+          <dl class="case-overview__facts">
+            <div>
+              <dt class="label">(The problem)</dt>
+              <dd>Placeholder: why build a portfolio this way, and what “good” meant for studios and agencies.</dd>
+            </div>
+            <div>
+              <dt class="label">(My role)</dt>
+              <dd>Placeholder: what I directed, what I rejected, and what I wrote myself (the JavaScript).</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- (02) Process -->
+        <section class="case-section case-process" aria-labelledby="process-title">
+          <h2 class="case-section__label label" id="process-title">(02) Process</h2>
+          <div class="case-process__text">
+            <p>Placeholder body copy. How a session worked: a brief, a direction, a critique, a revision. Short paragraphs, one idea each.</p>
+            <p>Second paragraph: the version I rejected (v4) and why, and what the course correction taught me about directing an AI collaborator.</p>
+            <p>Third paragraph: panels vs windows, built as two live prototypes so I could feel the difference before choosing. Placeholder copy continues here.</p>
+          </div>
+          <figure class="window case-process__window">
+            <div class="window__bar">
+              <div class="window__lights" aria-hidden="true">
+                <span class="window__light window__light--red"></span>
+                <span class="window__light window__light--yellow"></span>
+                <span class="window__light window__light--green"></span>
+              </div>
+              <p class="window__title" aria-hidden="true">process.fig</p>
+            </div>
+            <div class="case-process__figures">
+              <figure class="case-process__figure">
+                <img src="../assets/process/figma-v5-1.webp" alt="Version 5.1 in Figma: Mac-style windows on a lilac-to-peach desktop" width="1400" height="875" loading="lazy">
+                <figcaption class="label">(v5.1) The desktop in Figma</figcaption>
+              </figure>
+              <figure class="case-process__figure">
+                <img src="../assets/process/panels-vs-windows.webp" alt="Prototype A, panels: projects filed as fanned index cards" width="1400" height="875" loading="lazy">
+                <figcaption class="label">(Prototype A) Panels</figcaption>
+              </figure>
+            </div>
+          </figure>
+        </section>
+
+        <blockquote class="case-quote">
+          <p>(“Placeholder pull quote: the one sentence from this project I want an interviewer to remember.”)</p>
+        </blockquote>
+
+        <!-- (03) Details -->
+        <section class="case-section case-details" aria-labelledby="details-title">
+          <h2 class="case-section__label label" id="details-title">(03) Details</h2>
+          <div class="case-details__grid">
+            <figure class="case-figure case-figure--wide">
+              <img class="case-figure__media" src="../assets/process/fonts-geist.webp" alt="The chosen type pairing, Geist and Geist Mono, set on the hero" width="1400" height="875" loading="lazy">
+              <figcaption class="case-figure__caption label">(Fig. 1) Choosing the type: Geist + Geist Mono.</figcaption>
+            </figure>
+            <figure class="case-figure case-figure--small">
+              <img class="case-figure__media case-figure__media--contain" src="../assets/process/mobile-home.webp" alt="The mobile homepage: the objects become a row you swipe" width="390" height="844" loading="lazy">
+              <figcaption class="case-figure__caption label">(Fig. 2) Mobile: windows become sheets.</figcaption>
+            </figure>
+            <figure class="case-figure case-figure--tall">
+              <div class="case-figure__scroll" tabindex="0" role="region" aria-label="Version 6 of the homepage in Figma, scrollable">
+                <img src="../assets/process/figma-v6-home.webp" alt="Version 6 of the homepage in Figma, the full scroll: hero objects, work, about and contact sections" width="1400" height="2917" loading="lazy">
+              </div>
+              <figcaption class="case-figure__caption label">(Fig. 3) v6, the long homepage I cut down to one screen.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- (04) Outcome -->
+        <section class="case-section case-outcome" aria-labelledby="outcome-title">
+          <h2 class="case-section__label label" id="outcome-title">(04) Outcome</h2>
+          <ol class="case-outcome__list">
+            <li class="case-outcome__item"><span class="case-outcome__index label" aria-hidden="true">01</span><p>Placeholder result or metric.</p></li>
+            <li class="case-outcome__item"><span class="case-outcome__index label" aria-hidden="true">02</span><p>What I learned about the craft.</p></li>
+            <li class="case-outcome__item"><span class="case-outcome__index label" aria-hidden="true">03</span><p>What I would do differently.</p></li>
+          </ol>
+        </section>
+
+        <!-- In my words -->
+        <section class="case-section case-reflection" aria-labelledby="reflection-title">
+          <h2 class="case-section__label label" id="reflection-title">(In my words)</h2>
+          <p class="case-reflection__text">Reflection goes here.</p>
+        </section>
+      </article>
+
+      <a class="case-next" href="low-end.html">
+        <span class="label">(Next case study)</span>
+        <span class="case-next__title">Low End →</span>
+      </a>
+
+    </main>
+  </div>
+</body>
+</html>

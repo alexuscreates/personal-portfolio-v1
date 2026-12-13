@@ -1,0 +1,1168 @@
+/* =========================================================
+   components.css: blocks shared by every page
+   Blocks: menu-bar · menu · desktop · page · button · window
+           hero · desk · object · stack · about · work
+           card-file · index-card · contact · scrim
+   Layout modes:
+     < 1100px  "sheet mode": one column, windows open as bottom sheets
+     ≥ 1100px  "window mode": the desktop composition from the prototype
+   ========================================================= */
+
+/* =========================================================
+   MENU BAR: the strip of paper above the page
+   ========================================================= */
+.menu-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--bar-height);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline: 36px;
+  font-size: var(--text-small);
+}
+
+.menu-bar__brand {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu-bar__toggle {
+  min-height: 44px;
+  font-size: var(--text-small);
+}
+
+.menu-bar__status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-bar__dot,
+.page__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--light-green);
+  box-shadow: 0 0 0 3px rgb(40 200 64 / 0.18);
+}
+
+.menu-bar__clock {
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+
+/* =========================================================
+   MENU: the paper under the page
+   ========================================================= */
+.menu {
+  position: fixed;
+  inset: 48px 0 auto;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 584px) minmax(0, 1fr);
+  padding-inline: 36px;
+  visibility: hidden;
+  transition: visibility 0s linear var(--dur-lift);
+}
+
+body.is-menu-open .menu {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.menu__list {
+  display: grid;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.menu__item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s,
+    transform 0.8s var(--ease-settle);
+}
+
+body.is-menu-open .menu__item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.28s + var(--i, 0) * 0.07s);
+}
+
+.menu__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  text-decoration: none;
+}
+
+.menu__index { width: 18px; }
+
+.menu__label {
+  font-size: clamp(2.75rem, 1.5rem + 3vw, 3.75rem);
+  line-height: 1.07;
+  letter-spacing: var(--tracking-tight);
+}
+
+.menu__link:hover .menu__label,
+.menu__link:focus-visible .menu__label {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.menu__aside {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 22px;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+body.is-menu-open .menu__aside {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+.menu__heading { color: rgb(17 17 17 / 0.72); }
+
+.menu__aside-link {
+  width: fit-content;
+  font-size: var(--text-body);
+  text-decoration: none;
+}
+
+.menu__aside-link:hover { text-decoration: underline; }
+
+
+
+/* =========================================================
+   DESKTOP: the layer that holds the page and its windows.
+   It is what lifts when the menu opens.
+   ========================================================= */
+.desktop {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--sheet-top);
+  transform-origin: calc(50% + min(600px, 50% - var(--gutter))) var(--sheet-top);
+  transition: transform var(--dur-lift) var(--ease-paper);
+}
+
+body.is-menu-open .desktop {
+  transform: translateY(var(--menu-depth)) rotate(var(--menu-tilt));
+}
+
+
+/* =========================================================
+   PAGE: the white sheet (a Mac window with no bottom edge)
+   ========================================================= */
+.page {
+  position: relative;
+  width: min(var(--sheet-max), 100% - 2 * var(--gutter));
+  min-height: calc(100vh - var(--sheet-top));
+  margin-inline: auto;
+  background: var(--white);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--shadow-sheet);
+  transition: box-shadow 0.9s;
+}
+
+body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
+
+.page__toolbar {
+  position: relative;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-inline: 20px;
+  border-bottom: 1px solid var(--chrome-line);
+}
+
+.page__lights { display: flex; gap: 8px; }
+
+.page__light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.page__light--red { background: var(--light-red); }
+.page__light--yellow { background: var(--light-yellow); }
+.page__light--green { background: var(--light-green); }
+
+.page__nav {
+  display: flex;
+  gap: 6px;
+  opacity: 0.35;
+}
+
+.page__title {
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.page__tools {
+  margin-left: auto;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.page__status {
+  margin-left: auto;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  color: rgb(17 17 17 / 0.72);
+}
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-settle), background-color 0.2s;
+}
+
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: scale(0.97); }
+
+.button--primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.button--secondary {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.button--quiet {
+  background: #f1f1ef;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+}
+
+.button--small {
+  min-height: 34px;
+  padding-inline: 16px;
+  font-size: var(--text-small);
+}
+
+/* =========================================================
+   WINDOW: the floating Mac windows
+   ========================================================= */
+.window {
+  background: var(--white);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
+}
+
+.window__bar {
+  position: relative;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--chrome-line);
+}
+
+.window__lights {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 7px;
+}
+
+.window__light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.window__light--red { background: var(--light-red); }
+.window__light--yellow { background: var(--light-yellow); }
+.window__light--green { background: var(--light-green); }
+
+/* The red light is the close button: 12px to see, 44px to hit. */
+.window__close {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-red);
+  transition: filter 0.2s;
+}
+
+.window__close::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+}
+
+.window__close:hover { filter: brightness(0.88); }
+
+.window__title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #555555;
+  pointer-events: none;
+}
+
+.window__grabber { display: none; }
+
+/* Draggable windows show it on the title bar. */
+[data-drag-handle] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.window.is-dragging [data-drag-handle] { cursor: grabbing; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  padding: 64px var(--gutter) 0;
+  text-align: center;
+}
+
+.hero__statement {
+  max-width: 600px;
+  margin-inline: auto;
+  font-size: var(--text-statement);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+}
+
+.hero__aside {
+  max-width: 720px;
+  margin: 18px auto 0;
+  font-size: var(--text-statement);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+  color: #767676;
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+/* =========================================================
+   DESK: the row of objects
+   ========================================================= */
+/* Its own layer, so open windows always sit above the objects. */
+.desk {
+  position: relative;
+  z-index: 1;
+  margin-top: 78px;
+}
+
+.desk__heading { display: none; }
+
+.desk__list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.desk__item {
+  position: relative;
+  width: 156px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.desk__label { color: var(--ink); }
+
+.desk__hint {
+  margin: 150px 0 0;
+  padding-bottom: 40px;
+  text-align: center;
+  color: rgb(17 17 17 / 0.66);
+}
+
+/* =========================================================
+   OBJECT: a real thing from my desk.
+   JS writes --drag-x/--drag-y/--drag-rotate while dragging and
+   --tilt-x/--tilt-y/--lean-x/--lean-y as the cursor moves.
+   ========================================================= */
+.object {
+  position: relative;
+  z-index: 10;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  touch-action: none;
+  cursor: grab;
+  filter: var(--drop-rest);
+  transform:
+    translate(var(--drag-x, 0px), var(--drag-y, 0px))
+    rotate(var(--drag-rotate, 0deg))
+    scale(var(--drag-scale, 1));
+  transition:
+    transform 0.7s var(--ease-settle),
+    translate 0.35s var(--ease-settle),
+    filter 0.5s;
+}
+
+.object:hover { translate: 0 -5px; }
+
+.object.is-moved { filter: drop-shadow(0 16px 16px rgb(var(--plum) / 0.24)); }
+
+.object.is-dragging {
+  --drag-scale: 1.08;
+  z-index: 30;
+  cursor: grabbing;
+  filter: var(--drop-lifted);
+  transition: filter 0.25s, translate 0.35s;
+}
+
+.object__img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform:
+    perspective(520px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translate(var(--lean-x, 0px), var(--lean-y, 0px));
+  transition: transform 0.6s var(--ease-settle);
+}
+
+.object--cube { width: 112px; height: 117px; }
+.object--cd { width: 116px; height: 116px; }
+.object--cards { width: 128px; height: 82px; }
+.object--crayon { width: 100px; height: 100px; }
+.object--phone { width: 45px; height: 140px; }
+.object--paints { width: 118px; height: 103px; }
+
+/* Tooltip: CSS only, shows on hover and keyboard focus. */
+.object__tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 40;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 6px;
+  transition: opacity 0.2s, translate 0.35s var(--ease-settle);
+}
+
+.object:hover .object__tip,
+.object:focus-visible .object__tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.object.is-dragging .object__tip { opacity: 0; }
+
+/* Wiggle when tapped (cube) or when the contact window opens (phone). */
+.object.is-ringing,
+.contact__phone.is-ringing {
+  animation: ring 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
+}
+
+@keyframes ring {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -10deg; }
+  30% { rotate: 9deg; }
+  45% { rotate: -7deg; }
+  60% { rotate: 5deg; }
+  75% { rotate: -2deg; }
+}
+
+/* =========================================================
+   STACK window (tools)
+   ========================================================= */
+.stack__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 14px;
+  padding: 14px 8px 16px;
+  text-align: center;
+}
+
+.stack__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack__icon {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.4s var(--ease-settle);
+}
+
+.stack__item:hover .stack__icon { transform: translateY(-3px) rotate(-8deg); }
+
+/* =========================================================
+   ABOUT window
+   ========================================================= */
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 16px 18px;
+}
+
+.about__text {
+  flex: 1;
+  font-size: 0.78125rem;
+  line-height: 1.55;
+}
+
+.about__photo {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ece6ee;
+}
+
+/* =========================================================
+   WORK window
+   ========================================================= */
+.work {
+  position: relative;
+  padding: 26px 24px 40px;
+  text-align: center;
+}
+
+.work__title {
+  margin-top: 4px;
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+
+.work__hint {
+  margin-top: 10px;
+  color: var(--ink-quiet);
+}
+
+/* =========================================================
+   CARD FILE + INDEX CARD
+   ========================================================= */
+.card-file {
+  position: relative;
+  height: 330px;
+  margin-top: 56px;
+  text-align: left;
+}
+
+/* A blank card behind, so it reads as a file, not a single card. */
+.card-file::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 440px;
+  height: 270px;
+  margin-left: -220px;
+  border-radius: 6px;
+  background-color: #fbfaf6;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 23px, rgb(96 120 190 / 0.16) 23px 24px);
+  background-position: 0 56px;
+  box-shadow: var(--shadow-card-back);
+  transform: translate(-34px, 12px) rotate(-6deg);
+}
+
+.index-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 440px;
+  height: 270px;
+  margin-left: -220px;
+  border-radius: 6px;
+  background-color: var(--card-tint);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 23px, var(--card-lines) 23px 24px);
+  background-position: 0 56px;
+  box-shadow: var(--shadow-card-back);
+  transition:
+    transform 0.8s var(--ease-settle),
+    box-shadow 0.6s,
+    translate 0.4s var(--ease-settle);
+}
+
+.index-card--pink { --card-tint: var(--card-pink); --card-tab: var(--tab-pink); --tab-left: 16px; }
+.index-card--green { --card-tint: var(--card-green); --card-tab: var(--tab-green); --tab-left: 288px; }
+
+.index-card.is-front {
+  z-index: 3;
+  box-shadow: var(--shadow-card);
+}
+
+.index-card.is-back {
+  z-index: 2;
+  transform: translate(150px, 18px) rotate(5deg);
+}
+
+.index-card.is-front:hover { translate: 0 -8px; }
+.index-card.is-back:hover { translate: 0 -18px; }
+
+.index-card__tab {
+  position: absolute;
+  top: -24px;
+  left: var(--tab-left);
+  width: 136px;
+  height: 25px;
+  padding-left: 10px;
+  border-radius: 7px 7px 0 0;
+  background: var(--card-tab);
+  font-size: 0.65625rem;
+  line-height: 25px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.index-card__head {
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 26px;
+  background: var(--card-tint);
+  border-bottom: 1px solid var(--card-rule);
+  border-radius: 0 6px 0 0;
+}
+
+.index-card__meta { color: rgb(17 17 17 / 0.72); }
+
+.index-card__title {
+  margin: 14px 26px 0;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* The title link stretches over the whole card. */
+.index-card__link { text-decoration: none; }
+
+.index-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.index-card__link:focus-visible { outline: none; }
+.index-card__link:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.index-card__desc {
+  max-width: 300px;
+  margin: 14px 26px 0;
+  font-size: var(--text-small);
+  line-height: 24px;
+  color: rgb(17 17 17 / 0.82);
+}
+
+.index-card__cta {
+  position: absolute;
+  left: 26px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.78125rem;
+  font-weight: 500;
+}
+
+.index-card__hint {
+  position: absolute;
+  right: 26px;
+  bottom: 28px;
+  color: rgb(17 17 17 / 0.66);
+  display: none;
+}
+
+.index-card__clip {
+  position: absolute;
+  top: -40px;
+  left: calc(var(--tab-left) + 86px);
+  width: 52px;
+  filter: drop-shadow(0 3px 4px rgb(var(--plum) / 0.25));
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.index-card.is-front .index-card__clip { opacity: 1; }
+
+/* The back card is pulled forward first, so its CTA hides. */
+.index-card.is-back .index-card__cta { opacity: 0; }
+.index-card.is-back .index-card__hint { display: block; }
+
+/* =========================================================
+   CONTACT window
+   ========================================================= */
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 28px 24px;
+}
+
+.contact__title {
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.contact__email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact__email {
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.contact__copy { min-height: 28px; padding-inline: 12px; }
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.contact__link {
+  display: inline-block;
+  padding-block: 6px;
+  text-decoration: none;
+}
+
+.contact__link:hover { text-decoration: underline; }
+
+.contact__note {
+  font-size: var(--text-small);
+  color: rgb(17 17 17 / 0.78);
+}
+
+.contact__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.contact__phone { display: none; }
+
+/* =========================================================
+   SCRIM: dims the page behind a bottom sheet (sheet mode only)
+   ========================================================= */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgb(43 16 46 / 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+/* =========================================================
+   WINDOW MODE: ≥ 1100px, the desktop composition
+   ========================================================= */
+@media (min-width: 1100px) {
+  /* The homepage is one composed screen, designed at 1440 × 900
+     (the Windows board). On smaller screens the whole composition
+     scales down to fit, so nothing collides. --fit is a plain number
+     (the tan(atan2()) pair turns a length ratio into one). */
+  :root {
+    --fit: min(1, tan(atan2(100vw, 1440px)), tan(atan2(100vh, 900px)));
+  }
+
+  .desktop { zoom: var(--fit); }
+
+  .page { min-height: calc(100vh / var(--fit) - var(--sheet-top)); }
+
+  /* Stack and about float beside the sheet. */
+  .page__widgets { display: contents; }
+
+  .window--stack,
+  .window--about {
+    position: absolute;
+    transition: transform 0.6s var(--ease-settle);
+  }
+
+  .window--stack {
+    top: 94px;
+    right: calc(-1 * clamp(0px, (100vw / var(--fit) - 100%) / 2 - 24px, 96px));
+    z-index: 6;
+    width: 276px;
+  }
+
+  .window--about {
+    top: max(656px, calc(100vh / var(--fit) - 244px));
+    left: calc(-1 * clamp(0px, (100vw / var(--fit) - 100%) / 2 - 24px, 96px));
+    z-index: 5;
+    width: 310px;
+  }
+
+  .window.is-dragging { transition: opacity 0.3s; }
+
+  /* Work and contact open on top of the hero, scaling out of the
+     object that opened them (JS sets --origin-x/--origin-y). */
+  .window--work,
+  .window--contact {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) scale(0.06);
+    transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
+    transition:
+      transform 0.5s var(--ease-paper),
+      opacity 0.4s 0.1s,
+      visibility 0s linear 0.5s;
+  }
+
+  .window--work.is-open,
+  .window--contact.is-open,
+  .window--work:target,
+  .window--contact:target {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) scale(1);
+    transition:
+      transform 0.7s var(--ease-settle),
+      opacity 0.25s,
+      visibility 0s;
+  }
+
+  .window--work.is-dragging,
+  .window--contact.is-dragging { transition: opacity 0.3s; }
+
+  .window--work {
+    top: 84px;
+    left: calc(50% - 460px);
+    z-index: 7;
+    width: 920px;
+    min-height: 540px;
+  }
+
+  .window--contact {
+    top: 64px;
+    right: 50px;
+    z-index: 8;
+    width: 470px;
+  }
+
+  .window--work .window__bar,
+  .window--contact .window__bar { height: 32px; }
+
+}
+
+/* =========================================================
+   SHEET MODE: < 1100px
+   ========================================================= */
+@media (max-width: 1099px) {
+  .page__widgets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+    margin: 48px var(--gutter) 0;
+  }
+
+  .desk__hint { margin-top: 40px; }
+
+  /* Work and contact: bottom sheets that slide up. */
+  .window--work,
+  .window--contact {
+    margin: 0 var(--gutter) 32px;
+  }
+
+  .window--work,
+  .window--contact {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    width: min(720px, 100%);
+    max-height: calc(100vh - 64px);
+    margin: 0 auto;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -20px 40px -12px rgb(var(--plum) / 0.32);
+    visibility: hidden;
+    transform: translateY(105%);
+    transition:
+      transform 0.65s var(--ease-settle),
+      visibility 0s linear 0.65s;
+  }
+
+  .window--work { height: calc(100vh - 64px); }
+
+  .window--work.is-open,
+  .window--contact.is-open,
+  .window--work:target,
+  .window--contact:target {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.65s var(--ease-settle), visibility 0s;
+  }
+
+  .window--work .window__bar,
+  .window--contact .window__bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 44px;
+    padding-inline: 16px;
+  }
+
+  .window__grabber {
+    display: block;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: #d4d4d0;
+  }
+
+  /* No dragging in sheet mode. */
+  .window--work [data-drag-handle],
+  .window--contact [data-drag-handle] { cursor: default; }
+
+  body.is-sheet-open .scrim,
+  body:has(.window:target) .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Card file stands up: the back card's top shows above the front. */
+  .card-file { height: 410px; margin-top: 40px; }
+  .card-file::before { display: none; }
+
+  .index-card {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 440px;
+    height: 250px;
+    margin: 0 auto;
+    background-position: 0 48px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 21px, var(--card-lines) 21px 22px);
+  }
+
+  .index-card.is-back {
+    top: 22px;
+    transform: none;
+  }
+
+  .index-card.is-front { top: 132px; }
+
+  .index-card.is-back:hover { translate: 0 -6px; }
+
+  .index-card--pink,
+  .index-card--green { --tab-left: 12px; }
+
+  .index-card.is-front { --tab-left: 162px; }
+
+  .index-card__head { height: 48px; padding-inline: 18px; }
+  .index-card__title { margin: 12px 18px 0; font-size: 1.75rem; white-space: nowrap; }
+  .index-card__desc { margin: 12px 18px 0; font-size: 0.78125rem; line-height: 22px; }
+  .index-card.is-back .index-card__desc { visibility: hidden; }
+  .index-card__cta { left: 18px; bottom: 18px; }
+  .index-card__clip { display: none; }
+  .index-card.is-back .index-card__hint { display: none; }
+
+  .contact__phone {
+    display: block;
+    position: absolute;
+    top: 18px;
+    right: 26px;
+    width: 62px;
+    rotate: 10deg;
+    filter: drop-shadow(0 14px 16px rgb(var(--plum) / 0.28));
+  }
+}
+
+/* =========================================================
+   PHONE: < 768px
+   ========================================================= */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --sheet-top: 52px;
+    --menu-depth: 284px;
+  }
+
+  .menu-bar { padding-inline: 18px 16px; gap: 6px; }
+  .menu-bar__status { display: none; }
+  .menu-bar__clock { margin-left: auto; }
+
+  .menu {
+    grid-template-columns: 1fr;
+    padding-inline: 20px;
+  }
+
+  .menu__list { gap: 2px; }
+  .menu__link { gap: 12px; }
+  .menu__label { font-size: 2.75rem; line-height: 1.14; }
+
+  .menu__aside {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 18px;
+    padding: 14px 0 0 28px;
+  }
+
+  .menu__heading,
+  .menu__aside-link--email { display: none; }
+
+  .menu__aside-link { font-family: var(--font-mono); font-size: var(--text-label); padding-block: 6px; }
+
+  .page { width: calc(100% - 20px); }
+
+  .page__toolbar { height: 44px; padding-inline: 16px; gap: 14px; }
+  .page__tools,
+  .page__nav { display: none; }
+  .page__status { display: flex; }
+
+  .hero {
+    padding-top: 26px;
+    text-align: left;
+  }
+
+  .hero__statement { max-width: none; font-size: 1.5625rem; line-height: 1.18; }
+  .hero__aside { max-width: none; margin-top: 14px; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.02em; }
+
+  .hero__actions { margin-top: 20px; gap: 10px; }
+  .hero__actions .button { flex: 1; min-height: 48px; padding-inline: 12px; }
+
+  /* The desk becomes a row you swipe. */
+  .desk { margin-top: 26px; }
+
+  .desk__heading {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--gutter) 8px;
+    color: rgb(17 17 17 / 0.66);
+  }
+
+  .desk__list {
+    justify-content: flex-start;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding: 0 var(--gutter) 6px;
+    scrollbar-width: none;
+  }
+
+  .desk__list::-webkit-scrollbar { display: none; }
+
+  .desk__item {
+    flex: none;
+    width: 118px;
+    height: 150px;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-radius: 10px;
+    background: #f6f5f3;
+    scroll-snap-align: start;
+  }
+
+  .desk__item--link { background: var(--card-pink); }
+
+  .object { cursor: pointer; touch-action: auto; }
+  .object:hover { translate: none; }
+  .object__tip { display: none; }
+
+  .object--cube { width: 84px; height: 88px; }
+  .object--cd { width: 88px; height: 88px; }
+  .object--cards { width: 100px; height: 64px; }
+  .object--crayon { width: 80px; height: 80px; }
+  .object--phone { width: 32px; height: 100px; }
+  .object--paints { width: 96px; height: 84px; }
+
+  .desk__hint { display: none; }
+
+  .page__widgets {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .stack__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 10px 4px 12px;
+  }
+
+  .stack__icon { width: 20px; height: 20px; }
+
+  .about { padding: 13px 14px 12px; }
+  .about__photo { width: 48px; height: 48px; }
+
+  .window--work,
+  .window--contact { margin-inline: 10px; }
+
+  .work { padding-inline: 20px; }
+
+  .contact { padding-inline: 20px; }
+  .contact__title { font-size: 3.375rem; }
+  .contact__email { font-size: 1.3125rem; }
+  .contact__footer { flex-direction: column; align-items: stretch; gap: 10px; }
+  .contact__footer .button { min-height: 50px; }
+}

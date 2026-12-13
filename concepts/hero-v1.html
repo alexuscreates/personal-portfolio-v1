@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero concept v1 — Desktop Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Tokens ---------- */
+    :root {
+      --paper: #f7f3ef;
+      --ink: #161314;
+      --ink-soft: #6d6466;
+      --pink: #ff2e88;
+      --pink-pale: #fbd3e4;
+      --pink-mid: #ff8cc0;
+      --blue: #7cc4f5;
+      --yellow: #ffcd3c;
+      --line: rgb(22 19 20 / 0.12);
+
+      --font-sans: "Inter Tight", -apple-system, "SF Pro Display", system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+
+      --radius-window: 14px;
+      --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; margin: 0; padding: 0; }
+
+    /* ---------- Desktop (hero) ---------- */
+    .desktop {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    /* paper grain */
+    .desktop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.45;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.42 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- Menu bar ---------- */
+    .menubar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 36px;
+      padding: 0 20px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgb(255 255 255 / 0.55);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .menubar__left, .menubar__right { display: flex; align-items: center; gap: 22px; }
+    .menubar__logo { font-weight: 800; }
+    .menubar a:hover { color: var(--pink); }
+    .status { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); }
+    .status::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #2ec26a;
+    }
+
+    /* ---------- Headline ---------- */
+    .intro {
+      position: absolute;
+      left: 6vw;
+      top: 22%;
+      max-width: 52rem;
+      z-index: 2;
+    }
+    .intro__label {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .intro__name {
+      margin: 0;
+      font-size: clamp(3.5rem, 9.5vw, 9.5rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+    }
+    .intro__role {
+      margin: 22px 0 0;
+      font-size: clamp(1.5rem, 3vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .paren { color: var(--pink); font-weight: 400; }
+    .serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    .intro__lede {
+      max-width: 30rem;
+      margin: 22px 0 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Scattered items ---------- */
+    .scatter > * {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      rotate: var(--r, 0deg);
+    }
+
+    /* folders */
+    .folder {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      width: 112px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      z-index: 3;
+    }
+    .folder__icon {
+      position: relative;
+      width: 74px;
+      height: 54px;
+      margin-top: 8px;
+      border-radius: 4px 8px 8px 8px;
+      background: var(--folder, var(--blue));
+      box-shadow: inset 0 -10px 0 rgb(0 0 0 / 0.06);
+    }
+    .folder__icon::before {
+      content: "";
+      position: absolute;
+      left: 0; top: -8px;
+      width: 30px; height: 12px;
+      border-radius: 4px 6px 0 0;
+      background: inherit;
+      filter: brightness(0.92);
+    }
+    .folder__name {
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .folder:hover .folder__name,
+    .folder:focus-visible .folder__name { background: var(--pink); color: #fff; }
+    .folder--pink   { --folder: var(--pink-mid); }
+    .folder--yellow { --folder: var(--yellow); }
+
+    /* file (document) icon */
+    .file .folder__icon {
+      width: 52px; height: 66px;
+      margin-top: 0;
+      border-radius: 3px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .file .folder__icon::before { display: none; }
+    .file .folder__icon::after {
+      content: attr(data-ext);
+      position: absolute;
+      bottom: 8px; left: 50%;
+      translate: -50% 0;
+      padding: 1px 5px;
+      font-size: 9px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--pink);
+      border-radius: 3px;
+    }
+
+    /* torn paper note */
+    .note {
+      width: 230px;
+      padding: 26px 22px 30px;
+      background: var(--pink-pale);
+      font-size: 14px;
+      line-height: 1.45;
+      clip-path: polygon(0 3%, 6% 0, 14% 2%, 22% 0, 31% 2%, 40% 0, 52% 2%, 61% 0, 70% 2%, 80% 0, 90% 2%, 100% 0, 100% 96%, 92% 100%, 84% 97%, 75% 100%, 64% 98%, 55% 100%, 44% 97%, 33% 100%, 22% 98%, 12% 100%, 4% 97%, 0 100%);
+      z-index: 1;
+    }
+    .note__label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--pink); font-weight: 600; }
+    .note p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 21px; line-height: 1.15; }
+    .tape {
+      position: absolute;
+      width: 86px; height: 24px;
+      background: rgb(255 255 255 / 0.75);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+      border: 1px solid rgb(0 0 0 / 0.04);
+      z-index: 4;
+    }
+
+    /* polaroid */
+    .polaroid {
+      width: 170px;
+      padding: 10px 10px 34px;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      z-index: 2;
+    }
+    .polaroid__img {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      background: linear-gradient(160deg, #e9dfe3, #cbbdc2);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .polaroid figcaption {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    /* sticker */
+    .sticker {
+      display: grid;
+      place-items: center;
+      width: 112px; height: 112px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+      box-shadow: 0 6px 18px rgb(255 46 136 / 0.35);
+      z-index: 5;
+    }
+
+    /* ---------- Window modal (case study preview) ---------- */
+    .window {
+      width: 430px;
+      border-radius: var(--radius-window);
+      background: #fff;
+      box-shadow: var(--shadow-soft), 0 40px 80px rgb(0 0 0 / 0.12);
+      overflow: hidden;
+      z-index: 4;
+    }
+    .window__bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .window__dot { width: 11px; height: 11px; border-radius: 50%; background: #e2dcdd; }
+    .window__dot:first-child { background: var(--pink); }
+    .window__title { margin-left: auto; margin-right: auto; color: var(--ink-soft); }
+
+    .spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      padding: 22px;
+      background: var(--pink);
+      color: #fff;
+      min-height: 270px;
+    }
+    .spread__kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+    .spread__title {
+      margin: 6px 0 0;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+    }
+    .spread__title .serif { font-size: 0.8em; letter-spacing: -0.02em; }
+    .spread__cols {
+      columns: 2;
+      column-gap: 12px;
+      font-size: 9.5px;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+    .spread__cols p { margin: 0; }
+    .spread__cutout {
+      aspect-ratio: 3 / 4;
+      background: var(--pink-pale);
+      clip-path: polygon(4% 2%, 96% 0, 100% 97%, 0 100%);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--pink);
+      rotate: 3deg;
+    }
+
+    /* ---------- Hint ---------- */
+    .hint {
+      position: absolute;
+      left: 6vw;
+      bottom: 28px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Small screens: desktop becomes a list (D-05) ---------- */
+    @media (max-width: 760px) {
+      .menubar { padding: 0 16px; }
+      .menubar__left { gap: 14px; }
+      .menubar__right { display: none; }
+      .intro { position: static; max-width: none; padding: 64px 24px 0; }
+      .scatter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 8px; padding: 40px 16px; }
+      .scatter > * { position: static; rotate: 0deg; }
+      .folder { width: 100%; }
+      .folder__name { overflow-wrap: anywhere; }
+      .note, .polaroid, .sticker, .window, .tape { display: none; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <header class="menubar">
+      <nav class="menubar__left" aria-label="Primary">
+        <a class="menubar__logo" href="#">(AC)</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="menubar__right">
+        <span class="status">Open to studio &amp; agency roles</span>
+        <span>Sat Dec 12&nbsp;&nbsp;3:24 PM</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="hero-name">
+        <span class="intro__label">(Portfolio — 2026)</span>
+        <h1 class="intro__name" id="hero-name" data-split>Alexus<br>Carter</h1>
+        <p class="intro__role"><span class="paren">(</span>Creative<span class="paren">)</span> Developer</p>
+        <p class="intro__lede">I build <span class="serif">tasteful</span>, motion-rich websites for studios and agencies, from concept to the last pixel of easing.</p>
+      </section>
+
+      <!-- Real reading order: a list of links. CSS scatters it; GSAP makes it draggable. -->
+      <ul class="scatter" aria-label="Projects and files">
+        <li style="--x: 62%; --y: 14%; --r: -2deg;">
+          <a class="folder folder--pink" href="#low-end" data-draggable>
+            <span class="folder__icon" aria-hidden="true"></span>
+            <span class="folder__name">low_end</span>
+          </a>
+        </li>
+        <li style="--x: 81%; --y: 23%; --r: 3deg;">
+          <a class="folder" href="#alexuscarter-com" data-draggable>
+            <span class="folder__icon" aria-hidden="true"></span>
+            <span class="folder__name">alexuscarter.com</span>
+          </a>
+        </li>
+        <li style="--x: 88%; --y: 10%; --r: -1deg;">
+          <a class="folder folder--yellow" href="#process" data-draggable>
+            <span class="folder__icon" aria-hidden="true"></span>
+            <span class="folder__name">process_log</span>
+          </a>
+        </li>
+        <li style="--x: 89%; --y: 40%; --r: 2deg;">
+          <a class="folder file" href="#resume" data-draggable>
+            <span class="folder__icon" data-ext="PDF" aria-hidden="true"></span>
+            <span class="folder__name">resume.pdf</span>
+          </a>
+        </li>
+        <li style="--x: 6vw; --y: 76%; --r: 0deg;">
+          <a class="folder file" href="#about" data-draggable>
+            <span class="folder__icon" data-ext="TXT" aria-hidden="true"></span>
+            <span class="folder__name">about_me.txt</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Decorative scrapbook layer -->
+      <div class="scatter" aria-hidden="true">
+        <div class="note" style="--x: 40%; --y: 64%; --r: -4deg;" data-draggable>
+          <span class="note__label">(note to self)</span>
+          <p>make it feel like mine, not a template.</p>
+        </div>
+        <span class="tape" style="--x: 45%; --y: 62.5%; --r: 6deg;"></span>
+
+        <figure class="polaroid" style="--x: 77%; --y: 52%; --r: 5deg;" data-draggable>
+          <div class="polaroid__img">(your photo)</div>
+          <figcaption>me, probably coding</figcaption>
+        </figure>
+
+        <div class="sticker" style="--x: 36%; --y: 15%; --r: -12deg;" data-draggable>open to<br>studio<br>roles ✶</div>
+
+        <article class="window" style="--x: 49%; --y: 30%; --r: 0deg;" data-window>
+          <div class="window__bar">
+            <span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span>
+            <span class="window__title">low_end — (01)</span>
+          </div>
+          <div class="spread">
+            <div>
+              <span class="spread__kicker">(CASE STUDY 01)</span>
+              <h2 class="spread__title">Low<br><span class="serif">End</span></h2>
+            </div>
+            <div class="spread__cutout">(project image)</div>
+            <div class="spread__cols" style="grid-column: 1 / -1;">
+              <p>Project summary goes here: the problem, my role, and what shipped. Text flows in magazine columns and wraps around cut-out images on the full case study page.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <p class="hint" aria-hidden="true">(drag things around)&nbsp;&nbsp;·&nbsp;&nbsp;(double-click a folder to open)</p>
+  </div>
+</body>
+</html>

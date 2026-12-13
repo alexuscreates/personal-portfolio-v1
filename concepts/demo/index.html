@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexus Carter — Motion demo (Everything is a layer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ Layer 0: paper (the menu lives underneath the page) ============ -->
+  <div class="paper">
+    <header class="paper__bar">
+      <div class="paper__left">
+        <a class="paper__logo" href="#">(AC)</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span><span data-menu-label>(Menu)</span>
+        </button>
+      </div>
+      <div class="paper__status">
+        <span class="dot">Open to studio &amp; agency roles</span>
+        <span data-clock>Sat Dec 12&nbsp;&nbsp;3:24 PM</span>
+      </div>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Primary">
+      <ul class="menu__links">
+        <li><a class="link" href="#work" data-menu-link><span class="num">(01)</span>Work</a></li>
+        <li><a class="link" href="#about" data-menu-link><span class="num">(02)</span>About</a></li>
+        <li><a class="link" href="#process" data-menu-link><span class="num">(03)</span>Process</a></li>
+        <li><a class="link" href="#contact" data-menu-link><span class="num">(04)</span>Contact</a></li>
+      </ul>
+      <div class="menu__aside">
+        <ul>
+          <li><a class="link" href="#">LinkedIn</a></li>
+          <li><a class="link" href="#">GitHub</a></li>
+          <li><a class="link" href="#">Résumé (PDF)</a></li>
+          <li><a class="link" href="mailto:hello@example.com">hello@example.com</a></li>
+        </ul>
+        <p class="menu__note">(This menu is paper. The page sits on top of it.)</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ============ Layer 1: the white sheet (home) ============ -->
+  <div class="sheet" data-sheet>
+    <main class="hero">
+      <h1 class="hero__name" data-split>Alexus<br>Carter</h1>
+
+      <section class="window stack" aria-labelledby="stack-title" data-window data-draggable>
+        <div class="window__bar">
+          <span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span>
+          <h2 class="window__title" id="stack-title">(Stack)</h2>
+        </div>
+        <ul class="stack__grid">
+          <li class="tile" data-skill="html">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="5" y="5" width="34" height="34" rx="3"/><rect class="s-in" x="10" y="11" width="24" height="6"/><rect class="s-in" x="10" y="21" width="11" height="12"/><rect class="s-in" x="24" y="21" width="10" height="12"/>
+            </svg>
+            HTML<span class="tile__hint">(structure)</span>
+          </li>
+          <li class="tile" data-skill="css">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect class="s-a" x="5" y="5" width="20" height="20" rx="3" fill="#fff"/><rect class="s-b" x="12" y="12" width="20" height="20" rx="3" fill="#fff"/><rect class="s-c" x="19" y="19" width="20" height="20" rx="3" fill="#e3e3e3"/>
+            </svg>
+            CSS<span class="tile__hint">(the cascade)</span>
+          </li>
+          <li class="tile" data-skill="js">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path class="s-l" d="M15 7c-4 0-4 3-4 7v4c0 2-2 4-4 4 2 0 4 2 4 4v4c0 4 0 7 4 7"/><path class="s-r" d="M29 7c4 0 4 3 4 7v4c0 2 2 4 4 4-2 0-4 2-4 4v4c0 4 0 7-4 7"/><path class="s-play" d="M19 16l8 6-8 6z" fill="currentColor"/>
+            </svg>
+            JavaScript<span class="tile__hint">(logic)</span>
+          </li>
+          <li class="tile" data-skill="gsap">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 38h32M6 38V6" stroke="#cfcfcf"/><path class="s-curve" d="M6 38c18 0 14-32 32-32"/><path d="M6 38h12M38 6H26" stroke-dasharray="2 2"/><circle cx="18" cy="38" r="2.5" fill="#fff"/><circle cx="26" cy="6" r="2.5" fill="#fff"/><circle class="s-ball" cx="6" cy="38" r="2.5" fill="currentColor" stroke="none"/>
+            </svg>
+            GSAP<span class="tile__hint">(motion)</span>
+          </li>
+          <li class="tile" data-skill="figma">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path class="s-path" d="M7 34C12 12 32 12 37 34"/><path class="s-h1" d="M7 34l4-20" stroke="#bdbdbd"/><path class="s-h2" d="M37 34l-4-20" stroke="#bdbdbd"/><rect x="4.5" y="31.5" width="5" height="5" fill="#fff"/><rect x="34.5" y="31.5" width="5" height="5" fill="#fff"/><circle class="s-d1" cx="11" cy="14" r="2" fill="currentColor"/><circle class="s-d2" cx="33" cy="14" r="2" fill="currentColor"/>
+            </svg>
+            Figma<span class="tile__hint">(design)</span>
+          </li>
+          <li class="tile" data-skill="git">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M14 6v32"/><path class="s-branch" d="M14 13c0 7 16 4 16 11v2c0 6-16 4-16 10"/><circle cx="14" cy="9" r="3" fill="#fff"/><circle class="s-commit" cx="30" cy="24" r="3" fill="#fff"/><circle cx="14" cy="36" r="3" fill="currentColor"/>
+            </svg>
+            Git<span class="tile__hint">(history)</span>
+          </li>
+        </ul>
+      </section>
+
+      <p class="hero__row" data-rise>
+        <span>(Creative) Developer</span>
+        <span>Front-end &amp; motion (2026)</span>
+      </p>
+
+      <nav class="hero__work" aria-label="Selected work" data-rise>
+        <span class="label">(Selected work)</span>
+        <ul>
+          <li><a class="link" href="#case" data-case="Low End"><span class="num">01</span>Low End</a></li>
+          <li><a class="link" href="#case" data-case="alexuscarter.com"><span class="num">02</span>alexuscarter.com</a></li>
+          <li><a class="link" href="#case" data-case="How I built this site"><span class="num">03</span>How I built this site</a></li>
+        </ul>
+      </nav>
+
+      <section class="window about" id="about" aria-labelledby="about-title" data-window data-draggable>
+        <div class="window__bar">
+          <span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span>
+          <h2 class="window__title" id="about-title">about_me.txt</h2>
+        </div>
+        <div class="about__body">
+          <span class="ph ph--circle ph--wrap" aria-hidden="true">(object)</span>
+          <p>I build tasteful, motion-rich websites for studios and agencies, from concept to the last pixel of easing. Fueled by <span class="ph ph--circle ph--inline" aria-hidden="true"></span> and <span class="ph ph--square ph--inline" aria-hidden="true"></span>, I care about type, grids and the small moments that make a site feel alive. Placeholder bio: the real story about me goes here.</p>
+        </div>
+      </section>
+
+      <!-- Objects from my life. The note sits UNDER one of them: drag it away to read it. -->
+      <div class="objects">
+        <p class="note" style="--x: 44.3%; --y: 38.5%; --r: 7deg;">
+          <span class="note__label">(Note)</span>
+          Placeholder story: why this object matters, where it came from. One sentence.
+        </p>
+        <span class="ph ph--circle" style="--x: 46%; --y: 6%;  --s: 150px;" data-draggable aria-hidden="true">(object)</span>
+        <span class="ph ph--square" style="--x: 44%; --y: 37%; --s: 120px; --r: -8deg;" data-draggable data-has-note aria-label="Object. Drag it to find a note.">(drag me)</span>
+        <span class="ph ph--circle" style="--x: 64.5%; --y: 27%; --s: 92px;" data-draggable aria-hidden="true"></span>
+        <span class="ph ph--circle" style="--x: 53%; --y: 52%; --s: 64px;" data-draggable aria-hidden="true">(object)</span>
+        <span class="ph ph--square" style="--x: 50%; --y: 71%; --s: 132px; --r: 6deg;" data-draggable aria-hidden="true">(object)</span>
+      </div>
+    </main>
+
+    <!-- Work: every row opens a new sheet laid on top of this one -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <span>(01)</span><h2 id="work-title">Work</h2><span class="section-head__note">Three projects. Each one opens as a new sheet laid on top of this one.</span>
+      </header>
+      <ul class="work__list">
+        <li class="work__row" data-reveal>
+          <span class="work__num">01</span>
+          <div class="work__text">
+            <a class="work__title link" href="#case" data-case="Low End">Low End</a>
+            <p class="work__meta">(Brand &amp; web) (2025)</p>
+            <p class="work__desc">A record label site that feels like a crate of vinyl. Concept, design and front end.</p>
+          </div>
+          <div class="work__thumb" aria-hidden="true"><span class="ph">(cover)</span></div>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="work__num">02</span>
+          <div class="work__text">
+            <a class="work__title link" href="#case" data-case="alexuscarter.com">alexuscarter.com</a>
+            <p class="work__meta">(Personal site) (2024)</p>
+            <p class="work__desc">The first version of me on the web. What I learned, and what I kept.</p>
+          </div>
+          <div class="work__thumb" aria-hidden="true"><span class="ph">(cover)</span></div>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="work__num">03</span>
+          <div class="work__text">
+            <a class="work__title link" href="#case" data-case="How I built this site">How I built this site</a>
+            <p class="work__meta">(Process) (2026)</p>
+            <p class="work__desc">Designing and building this portfolio with an AI collaborator, from brief to ship.</p>
+          </div>
+          <div class="work__thumb" aria-hidden="true"><span class="ph">(cover)</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="contact" id="contact">
+      <header class="section-head"><span>(02)</span><h2>Contact</h2></header>
+      <p class="contact__big">Let’s make<br>something<br>(together)</p>
+      <div class="contact__links">
+        <a class="link contact__email" href="mailto:hello@example.com">hello@example.com</a>
+        <a class="link" href="#">LinkedIn</a>
+        <a class="link" href="#">GitHub</a>
+        <a class="link" href="#">Résumé (PDF)</a>
+      </div>
+      <p class="contact__foot"><span>© 2026 Alexus Carter</span><span>Built with HTML, CSS &amp; GSAP</span></p>
+    </footer>
+  </div>
+
+  <!-- ============ Layer 2: a case study is a new sheet laid on top ============ -->
+  <article class="case" id="case" aria-labelledby="case-title" aria-hidden="true" tabindex="-1" data-case-sheet>
+    <div class="case__bar">
+      <button type="button" class="link" data-case-close>× (Close)</button>
+      <span>Case study (<span data-case-index>01</span>/03)</span>
+      <button type="button" class="link" data-case-next>(Next: <span data-case-next-label>alexuscarter.com</span> →)</button>
+    </div>
+
+    <div class="case__grid">
+      <h1 class="case__title" id="case-title" data-case-title>Low End</h1>
+      <dl class="case__meta" data-rise-case>
+        <div><dt>(Role)</dt><dd>Concept, design,<br>front-end development</dd></div>
+        <div><dt>(Year)</dt><dd>2025</dd></div>
+        <div><dt>(Stack)</dt><dd>HTML, CSS,<br>JavaScript, GSAP</dd></div>
+        <div><dt>(Link)</dt><dd><a class="link" href="#">Visit the site ↗</a></dd></div>
+      </dl>
+
+      <hr class="rule">
+
+      <figure class="case__cover" data-rise-case>
+        <span class="ph">(Cover: full-bleed hero shot of the project)</span>
+        <span class="ph ph--circle case__obj case__obj--a" data-draggable aria-hidden="true">(object)</span>
+        <span class="ph ph--square case__obj case__obj--b" data-draggable aria-hidden="true">(object)</span>
+      </figure>
+
+      <p class="case__label">(01) Overview</p>
+      <p class="case__statement" data-reveal>A record label that sells feeling, not just records. The site had to sound like the music before you pressed play.</p>
+      <div class="case__aside" data-reveal>
+        <p><span>(The problem)</span>Placeholder: what was wrong or missing, who it was for, and what success looked like.</p>
+        <p><span>(My role)</span>Placeholder: what I owned from concept to ship.</p>
+      </div>
+
+      <hr class="rule">
+      <p class="case__label">(02) Process</p>
+      <div class="case__body" data-reveal>
+        <span class="ph ph--circle case__wrap" aria-hidden="true">(object)</span>
+        <p>Placeholder body copy. This column reads like a magazine: short paragraphs, generous leading and one idea per paragraph. The circle is a real object from the project, and the text wraps around it with shape-outside, so the layout feels hand-set rather than boxed in.</p>
+        <p>Second paragraph: the key decision, what I tried first, why it failed and what I shipped instead. Keep it to four sentences.</p>
+        <p>Third paragraph continues under the object, the way text flows around a cut-out in print.</p>
+      </div>
+      <section class="window case__window" data-window data-draggable data-reveal>
+        <div class="window__bar">
+          <span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span>
+          <span class="window__title">process.fig</span>
+        </div>
+        <div class="case__window-body">
+          <span class="ph">(Sketch / moodboard)</span>
+          <span class="ph">(Wireframe → final)</span>
+        </div>
+      </section>
+
+      <hr class="rule">
+      <blockquote class="case__quote" data-reveal>(“Placeholder pull quote: the one sentence from this project I want an interviewer to remember.”)</blockquote>
+
+      <p class="case__label">(03) Details</p>
+      <figure class="case__fig case__fig--1" data-reveal><span class="ph">(Detail: type system)</span><figcaption>(Fig. 1) Placeholder caption, one line.</figcaption></figure>
+      <figure class="case__fig case__fig--2" data-reveal><span class="ph">(Detail: motion)</span><figcaption>(Fig. 2) Caption.</figcaption></figure>
+      <figure class="case__fig case__fig--3" data-reveal><span class="ph">(Detail: mobile)</span><figcaption>(Fig. 3) Caption.</figcaption></figure>
+
+      <hr class="rule">
+      <p class="case__label">(04) Outcome</p>
+      <ol class="case__outcomes" data-reveal>
+        <li><span>01</span>Placeholder result or metric.</li>
+        <li><span>02</span>What I learned about the craft.</li>
+        <li><span>03</span>What I would do differently.</li>
+      </ol>
+    </div>
+
+    <button type="button" class="case__next" data-case-next>
+      <span class="case__next-label">(Next case study)</span>
+      <span class="case__next-title"><span data-case-next-label>alexuscarter.com</span> →</span>
+    </button>
+  </article>
+
+  <!-- ============ Demo controls (not part of the site) ============ -->
+  <aside class="window controls" aria-label="Demo controls">
+    <div class="window__bar">
+      <span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span>
+      <span class="window__title">(Demo controls)</span>
+    </div>
+    <div class="controls__body">
+      <button type="button" class="link" data-demo="intro">↻ Replay intro</button>
+      <button type="button" class="link" data-demo="menu">Lift the page (menu)</button>
+      <button type="button" class="link" data-demo="case">Lay a case study on top</button>
+      <button type="button" class="link" data-demo="slow" aria-pressed="false">Slow motion: off</button>
+      <button type="button" class="link" data-demo="reduce" aria-pressed="false">Reduced motion: off</button>
+      <p class="controls__hint">Hover the (Stack) tiles. Drag objects and windows. The square labelled “drag me” has a note under it. Esc closes.</p>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

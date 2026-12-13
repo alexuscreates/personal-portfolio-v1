@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero v2 — Alexus Carter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hero.css">
+</head>
+<body data-theme="two-tone">
+  <header class="menubar">
+    <nav class="menubar__nav" aria-label="Primary">
+      <a class="menubar__logo" href="#">(AC)</a>
+      <a class="nav-folder" href="#work">Work</a>
+      <a class="nav-folder" href="#about">About</a>
+      <a class="nav-folder" href="#process">Process</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </nav>
+    <div class="menubar__status">
+      <span class="dot">Open to studio &amp; agency roles</span>
+      <span>Sat Dec 12&nbsp;&nbsp;3:24 PM</span>
+    </div>
+  </header>
+
+  <main class="hero">
+    <h1 class="hero__name" data-split>Alexus<br>Carter</h1>
+
+    <p class="hero__row">
+      <span><span class="paren">(</span>Creative<span class="paren">)</span> Developer</span>
+      <span>Portfolio <span class="paren">(</span>2026<span class="paren">)</span></span>
+    </p>
+
+    <nav class="hero__work" id="work" aria-label="Selected work">
+      <span class="hero__label">(Selected work)</span>
+      <ul>
+        <li><a href="#low-end"><span class="num">01</span>Low End</a></li>
+        <li><a href="#alexuscarter-com"><span class="num">02</span>alexuscarter.com</a></li>
+        <li><a href="#process"><span class="num">03</span>How I built this site</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__about" id="about">
+      <span class="hero__label">(About)</span>
+      <img class="wrap-obj" src="../../images/peach.png" alt="" data-draggable>
+      <p>I build tasteful, motion-rich websites for studios and agencies, from concept to the last pixel of easing. Fueled by <img class="inline-obj" src="../../images/strawberry.png" alt="strawberries"> and <img class="inline-obj" src="../../images/cookies.png" alt="cookies">, I care about type, grids and the small moments that make a site feel alive. Placeholder bio: the real story about me goes here.</p>
+    </div>
+
+    <!-- Objects from my life. Decorative here; each one gets a Get Info window. -->
+    <div class="objects" aria-hidden="true">
+      <img src="../../images/ice-cream-cone.png" alt="" style="--x: 61%; --y: 4%; --w: 92px; --r: 14deg;" data-draggable>
+      <img src="../../images/milkshakes.png" alt="" style="--x: 80%; --y: 10%; --w: 170px; --r: -6deg;" data-draggable>
+      <img src="../../images/egg.png" alt="" style="--x: 44%; --y: 40%; --w: 110px; --r: -10deg;" data-draggable>
+      <img src="../../images/blueberries.png" alt="" style="--x: 50%; --y: 77%; --w: 150px; --r: 6deg;" data-draggable>
+      <img src="../../images/pancakes.png" alt="" style="--x: 64%; --y: 62%; --w: 150px; --r: -4deg;" data-draggable>
+    </div>
+
+    <aside class="info" style="--x: 72%; --y: 33%;" aria-label="Object info" data-window>
+      <div class="info__bar"><span class="info__dot"></span><span class="info__dot"></span><span class="info__dot"></span><span class="info__title">Get Info: milkshakes.png</span></div>
+      <div class="info__body">
+        <img src="../../images/milkshakes.png" alt="">
+        <dl>
+          <dt>Kind</dt><dd>Object from my life</dd>
+          <dt>Found</dt><dd>(placeholder)</dd>
+          <dt>Size</dt><dd>2 straws</dd>
+        </dl>
+      </div>
+      <p class="info__note">(Why it matters) Placeholder: one line about this object goes here.</p>
+    </aside>
+  </main>
+</body>
+</html>

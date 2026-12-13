@@ -1,0 +1,332 @@
+/* =========================================================
+   Hero v3 — white sheet on top of a paper menu
+   States (toggled by JS, styled here):
+     body.is-menu-open  → the sheet lifts and reveals the paper menu
+     body.show-grid     → 12-column overlay for reviewing layout
+   JS hooks: [data-menu-toggle], [data-draggable], [data-window], [data-split]
+   ========================================================= */
+
+/* ---------- Tokens ---------- */
+:root {
+  --white: #ffffff;
+  --ink: #111111;
+  --ink-quiet: #707070;
+  --link: #2340ff;              /* hover only */
+  --paper: #f7dbe6;             /* pale pink paper under the page */
+  --placeholder: #e3e3e3;
+  --placeholder-text: #8c8c8c;
+
+  --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --cols: 12;
+  --gutter: 20px;
+  --margin: clamp(16px, 2.5vw, 36px);
+  --strip: 44px;                /* paper visible above the sheet */
+  --menu-depth: 360px;          /* how far the sheet drops when open */
+
+  --shadow-window:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 2px 4px rgb(0 0 0 / 0.04),
+    0 24px 48px -8px rgb(0 0 0 / 0.18);
+  --shadow-sheet:
+    0 -1px 0 rgb(0 0 0 / 0.05),
+    0 -16px 40px -12px rgb(0 0 0 / 0.16);
+  --shadow-object: 0 10px 20px -6px rgb(0 0 0 / 0.14);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  /* the paper lives on the body: anything the sheet doesn't cover is paper */
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.35 0 0 0 0 0.42 0 0 0 0.38 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-x: hidden;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* Links: black, turn blue with an underline that draws in on hover */
+a { color: var(--ink); text-decoration: none; }
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat;
+  transition: background-size 0.35s var(--ease-out), color 0.2s;
+}
+.link:hover, .link:focus-visible,
+.link.is-demo-hover { /* review aid: shows the hover state in screenshots */
+  color: var(--link);
+  background-size: 100% 0.06em;
+}
+
+/* ---------- Layer 0: the paper menu ---------- */
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.paper__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--strip);
+  padding: 0 var(--margin);
+  font-size: 13px;
+}
+.paper__left { display: flex; align-items: center; gap: 24px; }
+.paper__logo { font-weight: 500; }
+.menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.menu-toggle__icon { position: relative; width: 14px; height: 8px; border-block: 1.5px solid currentColor; }
+.paper__status { display: flex; gap: 20px; }
+.paper__status .dot::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #2ec26a;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  height: calc(var(--menu-depth) - 20px);
+  padding: 12px var(--margin) 0;
+  visibility: hidden;                      /* hidden from keyboard + AT when covered */
+  transition: visibility 0s linear 0.5s;
+}
+.menu__links { grid-column: 1 / 8; }
+.menu__links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.menu__links .num { font-size: 0.28em; letter-spacing: 0; translate: 0 -1.6em; }
+.menu__aside {
+  grid-column: 9 / 13;
+  align-self: end;
+  display: grid;
+  gap: 18px;
+  padding-bottom: 28px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.menu__aside ul { display: grid; gap: 4px; }
+.menu__note { color: var(--ink-quiet); }
+
+/* ---------- Layer 1: the white sheet ---------- */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--strip);
+  min-height: calc(100svh - var(--strip));
+  background: var(--white);
+  border-radius: 14px 14px 0 0;
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  transform-origin: 100% 0;
+  transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+}
+
+/* menu open: the page lifts like a sheet of paper and reveals the menu */
+.is-menu-open { overflow: hidden; }
+.is-menu-open .menu { visibility: visible; transition-delay: 0s; }
+.is-menu-open .sheet {
+  transform: translateY(var(--menu-depth)) rotate(-1.4deg);
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 0.05), 0 -30px 60px -16px rgb(0 0 0 / 0.28);
+}
+
+/* ---------- 12-column hero grid ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--gutter);
+  min-height: calc(100svh - var(--strip));
+  padding: 0 var(--margin) var(--margin);
+  isolation: isolate;
+}
+
+.hero__name {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  margin: 0;
+  padding-top: 14px;
+  font-size: clamp(4.5rem, 13.5vw, 13rem);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.hero__row {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: center;
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.hero__work {
+  grid-column: 1 / 6;
+  grid-row: 3;
+  align-self: end;
+}
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--ink-quiet);
+}
+.hero__work a {
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+.hero__work .num { font-size: 0.45em; vertical-align: 0.75em; margin-right: 0.35em; }
+
+/* ---------- Windows (modal depth) ---------- */
+.window {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  z-index: 3;
+}
+.window__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+  font-size: 12px;
+}
+.window__dot { width: 10px; height: 10px; border-radius: 50%; background: #dcdcdc; }
+.window__title { position: absolute; left: 50%; translate: -50% 0; color: var(--ink-quiet); }
+
+/* Stack window: skills drawn as ideas, not logos */
+.stack {
+  grid-column: 9 / 13;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 26px;
+  rotate: 1.5deg;
+}
+.stack__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgb(0 0 0 / 0.08);       /* hairlines between tiles */
+}
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 8px 14px;
+  background: var(--white);
+  font-size: 12.5px;
+}
+.tile svg { width: 44px; height: 44px; overflow: visible; }
+.tile svg * { vector-effect: non-scaling-stroke; }
+.tile__hint { font-size: 11px; color: var(--ink-quiet); margin-top: -6px; }
+
+/* About window: thin column, dense paragraph, placeholder objects in the text */
+.about {
+  grid-column: 9 / 13;
+  grid-row: 3;
+  align-self: end;
+  rotate: -1deg;
+}
+.about__body {
+  padding: 16px 18px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Placeholder objects (stand-ins for my PNGs) ---------- */
+.ph {
+  display: grid;
+  place-items: center;
+  background: var(--placeholder);
+  color: var(--placeholder-text);
+  font-size: 11px;
+  box-shadow: var(--shadow-object);
+}
+.ph--circle { border-radius: 50%; }
+.ph--square { border-radius: 6px; }
+
+/* in a sentence, between words */
+.ph--inline {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -0.3em 0.1em;
+  vertical-align: middle;
+  box-shadow: none;
+}
+/* text wraps around this one */
+.ph--wrap {
+  float: right;
+  width: 84px;
+  height: 84px;
+  margin: 2px -4px 6px 12px;
+  shape-outside: circle(50%);
+}
+
+.objects { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.objects > * {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  rotate: var(--r, 0deg);
+  pointer-events: auto;
+}
+
+/* ---------- Grid overlay (review aid) ---------- */
+.grid-overlay {
+  position: absolute;
+  inset: 0 var(--margin);
+  display: none;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  pointer-events: none;
+  z-index: 10;
+}
+.grid-overlay span { background: rgb(255 46 136 / 0.07); border-inline: 1px solid rgb(255 46 136 / 0.25); }
+.show-grid .grid-overlay { display: grid; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  :root { --menu-depth: 420px; }
+  .paper__status { display: none; }
+  .menu { grid-template-columns: 1fr; row-gap: 24px; }
+  .menu__links, .menu__aside { grid-column: 1; }
+  .menu__aside { align-self: start; padding-bottom: 0; }
+  .hero { display: flex; flex-direction: column; gap: 36px; }
+  .hero .hero__row, .hero .hero__work, .hero .about, .hero .stack { align-self: stretch; }
+  .hero__row { flex-direction: column; gap: 6px; }
+  .stack, .about { rotate: 0deg; width: 100%; margin-top: 0; }
+  .objects { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .link { transition: none; }
+  .is-menu-open .sheet { transform: translateY(var(--menu-depth)); }
+}

@@ -1,0 +1,52 @@
+/* =========================================================
+   no-js.css: loaded only inside <noscript>.
+   For visitors with JavaScript turned off, the page becomes a
+   plain document: the menu is shown in the flow, and the work
+   and contact windows sit under the hero as ordinary sections.
+   Everyone else sees the finalized design (components.css).
+   ========================================================= */
+
+html .menu-bar__toggle { display: none; }
+
+html .menu {
+  position: relative;
+  inset: auto;
+  padding-top: calc(var(--bar-height) + 8px);
+  padding-bottom: 24px;
+  visibility: visible;
+}
+
+html .menu__item,
+html .menu__aside {
+  opacity: 1;
+  transform: none;
+}
+
+html .desktop { padding-top: 0; }
+
+html .window--work,
+html .window--contact {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: min(920px, 100% - 48px);
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  margin: 0 auto 48px;
+  overflow: hidden;
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html .window__grabber { display: none; }
+
+/* Both cards are plain links, so both show their CTA. */
+html .index-card.is-back .index-card__cta { opacity: 1; }
+html .index-card.is-back .index-card__hint { display: none; }
+
+html .case-cover__toggle { display: none; }

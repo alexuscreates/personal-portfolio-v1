@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexus Carter · Creative developer</title>
+  <meta name="description" content="Alexus Carter is a creative developer who builds tasteful, motion-rich websites for studios and agencies.">
+  <meta name="theme-color" content="#c9a8ec">
+  <meta property="og:title" content="Alexus Carter · Creative developer">
+  <meta property="og:description" content="Tasteful, motion-rich websites for studios and agencies.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Visitors with JavaScript off get a plain, stacked document. -->
+  <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Menu bar ===================== -->
+  <header class="menu-bar">
+    <a class="menu-bar__brand" href="index.html" aria-label="Alexus Carter, home">(AC)</a>
+    <button class="menu-bar__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span data-menu-toggle-label>(Menu)</span>
+    </button>
+    <p class="menu-bar__status">
+      <span class="menu-bar__dot" aria-hidden="true"></span>
+      Open to studio &amp; agency roles
+    </p>
+    <time class="menu-bar__clock" data-clock></time>
+  </header>
+
+  <!-- ===================== Paper menu ===================== -->
+  <nav class="menu" id="site-menu" aria-label="Main" data-menu>
+    <ol class="menu__list">
+      <li class="menu__item" style="--i: 0">
+        <a class="menu__link" href="#work" data-window-open="work">
+          <span class="menu__index label" aria-hidden="true">01</span>
+          <span class="menu__label">Work</span>
+        </a>
+      </li>
+      <li class="menu__item" style="--i: 1">
+        <a class="menu__link" href="#about">
+          <span class="menu__index label" aria-hidden="true">02</span>
+          <span class="menu__label">About</span>
+        </a>
+      </li>
+      <li class="menu__item" style="--i: 2">
+        <a class="menu__link" href="work/process-with-ai.html">
+          <span class="menu__index label" aria-hidden="true">03</span>
+          <span class="menu__label">Process</span>
+        </a>
+      </li>
+      <li class="menu__item" style="--i: 3">
+        <a class="menu__link" href="#contact" data-window-open="contact">
+          <span class="menu__index label" aria-hidden="true">04</span>
+          <span class="menu__label">Contact</span>
+        </a>
+      </li>
+    </ol>
+
+    <div class="menu__aside">
+      <h2 class="menu__heading label">(Elsewhere)</h2>
+      <a class="menu__aside-link" href="#">LinkedIn ↗</a>
+      <a class="menu__aside-link" href="#">GitHub ↗</a>
+      <a class="menu__aside-link" href="#">Résumé (PDF) ↗</a>
+      <a class="menu__aside-link menu__aside-link--email" href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </nav>
+
+  <!-- ===================== Desktop: the layer that lifts ===================== -->
+  <div class="desktop" data-desktop>
+    <main class="page" id="main">
+
+      <div class="page__toolbar">
+        <div class="page__lights" aria-hidden="true">
+          <span class="page__light page__light--red"></span>
+          <span class="page__light page__light--yellow"></span>
+          <span class="page__light page__light--green"></span>
+        </div>
+        <div class="page__nav" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30"><path d="M17 10l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="30" height="30" viewBox="0 0 30 30"><path d="m13 10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="page__title">Alexus Carter</p>
+        <p class="page__status label">
+          <span class="page__status-dot" aria-hidden="true"></span>
+          Open to roles
+        </p>
+        <div class="page__tools" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="m4 4 4 4-4 4M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <!-- ===================== Hero ===================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 class="hero__statement" id="hero-title">I’m Alexus, a creative developer who builds tasteful, motion-rich websites for studios and agencies.</h1>
+        <p class="hero__aside">I’m keen on grids, good type and the small moments that make a site feel alive.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#work" data-window-open="work">See my work →</a>
+          <a class="button button--secondary" href="#contact" data-window-open="contact">Say hi ↗</a>
+        </div>
+      </section>
+
+      <!-- ===================== Desk ===================== -->
+      <section class="desk" aria-label="On my desk">
+        <p class="desk__heading label" aria-hidden="true"><span>(On my desk)</span><span>Swipe →</span></p>
+        <ul class="desk__list">
+          <li class="desk__item">
+            <button class="object object--cube" type="button" aria-label="Pink Rubik’s cube" aria-describedby="tip-cube" data-draggable data-tilt data-wiggle>
+              <img class="object__img" src="assets/objects/cube.webp" alt="" width="112" height="117">
+              <span class="object__tip label" role="tooltip" id="tip-cube">I like problems that end with a satisfying click.</span>
+            </button>
+            <span class="desk__label label">Cube</span>
+          </li>
+          <li class="desk__item">
+            <div class="object object--cd" data-draggable data-tilt>
+              <img class="object__img" src="assets/objects/cd.webp" alt="" width="116" height="116">
+            </div>
+            <span class="desk__label label">CD-R</span>
+          </li>
+          <li class="desk__item desk__item--link">
+            <a class="object object--cards" href="#work" data-window-open="work" data-draggable data-tilt>
+              <img class="object__img" src="assets/objects/cards.webp" alt="" width="128" height="82">
+              <span class="visually-hidden">Index cards: see my work</span>
+              <span class="object__tip label" aria-hidden="true">Open my work ↗</span>
+            </a>
+            <span class="desk__label label" aria-hidden="true">Index cards → work</span>
+          </li>
+          <li class="desk__item">
+            <div class="object object--crayon" data-draggable data-tilt>
+              <img class="object__img" src="assets/objects/crayon.webp" alt="" width="100" height="100">
+            </div>
+            <span class="desk__label label">Crayon</span>
+          </li>
+          <li class="desk__item desk__item--link">
+            <a class="object object--phone" href="#contact" data-window-open="contact" data-draggable data-tilt data-ring>
+              <img class="object__img" src="assets/objects/phone.webp" alt="" width="45" height="140">
+              <span class="visually-hidden">Pink phone: say hi</span>
+              <span class="object__tip label" aria-hidden="true">Say hi ↗</span>
+            </a>
+            <span class="desk__label label" aria-hidden="true">Phone → say hi</span>
+          </li>
+          <li class="desk__item">
+            <div class="object object--paints" data-draggable data-tilt>
+              <img class="object__img" src="assets/objects/paints.webp" alt="" width="118" height="103">
+            </div>
+            <span class="desk__label label">Paints</span>
+          </li>
+        </ul>
+        <p class="desk__hint label">(Drag the objects · the cards and the phone open windows)</p>
+      </section>
+
+      <!-- ===================== Widgets: float beside the page on desktop ===================== -->
+      <div class="page__widgets">
+        <aside class="window window--stack" aria-labelledby="stack-title" data-window="stack" data-draggable>
+          <div class="window__bar" data-drag-handle>
+            <div class="window__lights" aria-hidden="true">
+              <span class="window__light window__light--red"></span>
+              <span class="window__light window__light--yellow"></span>
+              <span class="window__light window__light--green"></span>
+            </div>
+            <h2 class="window__title" id="stack-title">(Stack)</h2>
+          </div>
+          <ul class="stack__list label">
+            <li class="stack__item">
+              <svg class="stack__icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 10h20M12 10v13M12 16h12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+              HTML
+            </li>
+            <li class="stack__item">
+              <svg class="stack__icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="10" width="14" height="14" rx="2" fill="#e9e9e9" stroke="currentColor" stroke-width="1.4"/></svg>
+              CSS
+            </li>
+            <li class="stack__item">
+              <svg class="stack__icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5c-3 0-3 2-3 4v2c0 2-2 3-2 3s2 1 2 3v2c0 2 0 4 3 4M19 5c3 0 3 2 3 4v2c0 2 2 3 2 3s-2 1-2 3v2c0 2 0 4-3 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="m12 10 5 4-5 4z" fill="currentColor"/></svg>
+              JavaScript
+            </li>
+            <li class="stack__item">
+              <svg class="stack__icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 24V4M5 24h19" stroke="currentColor" stroke-width="1" opacity=".35"/><path d="M6 23C14 22 13 8 21 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="21" cy="6" r="2" fill="#fff" stroke="currentColor" stroke-width="1.2"/></svg>
+              GSAP
+            </li>
+            <li class="stack__item">
+              <svg class="stack__icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 20C7 10 21 10 23 20" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="20" r="2" fill="currentColor"/><circle cx="23" cy="20" r="2" fill="currentColor"/><circle cx="9" cy="9" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.2"/><circle cx="19" cy="9" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.2"/></svg>
+              Figma
+            </li>
+            <li class="stack__item">
+              <svg class="stack__icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v20M4 14h20M7 7l14 14M21 7 7 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="14" r="2.4" fill="#fff" stroke="currentColor" stroke-width="1.2"/></svg>
+              Claude
+            </li>
+          </ul>
+        </aside>
+
+        <aside class="window window--about" id="about" aria-labelledby="about-title" data-window="about" data-draggable>
+          <div class="window__bar" data-drag-handle>
+            <div class="window__lights" aria-hidden="true">
+              <span class="window__light window__light--red"></span>
+              <span class="window__light window__light--yellow"></span>
+              <span class="window__light window__light--green"></span>
+            </div>
+            <h2 class="window__title" id="about-title">about_me.txt</h2>
+          </div>
+          <div class="about">
+            <p class="about__text">Placeholder bio. Front-end developer with a designer’s eye: HTML, CSS and GSAP, built with care for type, grids and motion. Currently open to studio and agency roles.</p>
+            <!-- Replace with your photo: <img class="about__photo" src="assets/me.webp" alt="Alexus Carter" width="60" height="60"> -->
+            <span class="about__photo" aria-hidden="true"></span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ===================== Work window ===================== -->
+      <section class="window window--work" id="work" aria-labelledby="work-title" data-window="work" data-draggable>
+        <div class="window__bar" data-drag-handle>
+          <span class="window__grabber" aria-hidden="true"></span>
+          <div class="window__lights">
+            <button class="window__close" type="button" aria-label="Close work" data-window-close></button>
+            <span class="window__light window__light--yellow" aria-hidden="true"></span>
+            <span class="window__light window__light--green" aria-hidden="true"></span>
+          </div>
+          <p class="window__title" aria-hidden="true">Work — 2 items</p>
+        </div>
+
+        <div class="work">
+          <p class="label">(Selected work)</p>
+          <h2 class="work__title" id="work-title" tabindex="-1">Two case studies, filed on index cards.</h2>
+          <p class="work__hint label">Click a card to pull it forward, click it again to open it.</p>
+
+          <div class="card-file" data-card-file>
+            <ul class="card-file__list">
+              <li class="card-file__item">
+                <article class="index-card index-card--pink is-front" data-card>
+                  <p class="index-card__tab label" aria-hidden="true">low_end</p>
+                  <div class="index-card__head label">
+                    <span>01</span>
+                    <span class="index-card__meta">(Editorial web) 2025</span>
+                  </div>
+                  <h3 class="index-card__title">
+                    <a class="index-card__link" href="work/low-end.html">Low End</a>
+                  </h3>
+                  <p class="index-card__desc">A magazine site for Brooklyn’s underground hip hop scene: loud type, grain, a horizontal graffiti wall.</p>
+                  <span class="index-card__cta" aria-hidden="true">Open case study →</span>
+                  <span class="index-card__hint label" aria-hidden="true">(Click to pull forward)</span>
+                  <img class="index-card__clip" src="assets/objects/clip.webp" alt="" width="52" height="57">
+                </article>
+              </li>
+              <li class="card-file__item">
+                <article class="index-card index-card--green is-back" data-card>
+                  <p class="index-card__tab label" aria-hidden="true">process_with_ai</p>
+                  <div class="index-card__head label">
+                    <span>02</span>
+                    <span class="index-card__meta">(Process) 2026</span>
+                  </div>
+                  <h3 class="index-card__title">
+                    <a class="index-card__link" href="work/process-with-ai.html">My Process with AI</a>
+                  </h3>
+                  <p class="index-card__desc">How I designed and built this site with Claude: the prompts, the dead ends and the decisions I kept.</p>
+                  <span class="index-card__cta" aria-hidden="true">Open case study →</span>
+                  <span class="index-card__hint label" aria-hidden="true">(Click to pull forward)</span>
+                  <img class="index-card__clip" src="assets/objects/clip.webp" alt="" width="52" height="57">
+                </article>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Contact window ===================== -->
+      <section class="window window--contact" id="contact" aria-labelledby="contact-title" data-window="contact" data-draggable>
+        <div class="window__bar" data-drag-handle>
+          <span class="window__grabber" aria-hidden="true"></span>
+          <div class="window__lights">
+            <button class="window__close" type="button" aria-label="Close contact" data-window-close></button>
+            <span class="window__light window__light--yellow" aria-hidden="true"></span>
+            <span class="window__light window__light--green" aria-hidden="true"></span>
+          </div>
+          <p class="window__title" aria-hidden="true">call_alexus.app</p>
+        </div>
+
+        <div class="contact">
+          <img class="contact__phone" src="assets/objects/phone.webp" alt="" width="62" height="194" data-ring>
+          <p class="label">(Contact)</p>
+          <h2 class="contact__title" id="contact-title" tabindex="-1">Say hi.</h2>
+          <div class="contact__email-row">
+            <a class="contact__email" href="mailto:hello@example.com">hello@example.com</a>
+            <button class="button button--quiet contact__copy" type="button" data-copy="hello@example.com">
+              <span data-copy-label>Copy</span>
+            </button>
+            <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+          </div>
+          <ul class="contact__links label">
+            <li><a class="contact__link" href="#">LinkedIn ↗</a></li>
+            <li><a class="contact__link" href="#">GitHub ↗</a></li>
+            <li><a class="contact__link" href="#">Résumé (PDF) ↗</a></li>
+          </ul>
+          <p class="contact__note">Open to studio &amp; agency roles and freelance projects.</p>
+          <div class="contact__footer">
+            <a class="button button--primary" href="mailto:hello@example.com">Write an email →</a>
+            <span class="label label--quiet">Esc · close</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dims the page behind an open bottom sheet (phones and tablets). -->
+      <div class="scrim" aria-hidden="true" data-window-close data-scrim></div>
+
+    </main>
+  </div>
+
+</body>
+</html>
