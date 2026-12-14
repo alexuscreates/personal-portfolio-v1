@@ -269,6 +269,75 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
   font-size: var(--text-small);
 }
 
+/* Keyboard key: the hero CTAs. A key with its shortcut printed on it,
+   sinking when pressed. W and H really open the windows (js-hooks §3). */
+.button--key {
+  gap: 14px;
+  min-height: 48px;
+  padding-inline: 18px 10px;
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px var(--chrome-line),
+    0 3px 0 0 var(--chrome-line),
+    0 6px 14px -6px rgb(var(--plum) / 0.25);
+  transition: transform 0.15s var(--ease-settle), box-shadow 0.15s;
+}
+
+.button--key:hover { transform: translateY(-1px); }
+
+.button--key:active,
+.button--key.is-pressed {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 0 0 1px var(--chrome-line),
+    0 0 0 0 var(--chrome-line),
+    0 2px 6px -4px rgb(var(--plum) / 0.25);
+}
+
+.button--key-dark {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    0 3px 0 0 #000,
+    0 6px 14px -6px rgb(var(--plum) / 0.35);
+}
+
+.button--key-dark:active,
+.button--key-dark.is-pressed {
+  box-shadow: inset 0 0 0 1px var(--ink), 0 0 0 0 #000;
+}
+
+/* The keycap legend: the shortcut it stands for. */
+.button__key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 6px;
+  border-radius: 5px;
+  background: var(--chrome);
+  box-shadow: inset 0 0 0 1px var(--chrome-line);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+  color: var(--ink-quiet);
+}
+
+.button--key-dark .button__key {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: none;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* No keyboard on a touch screen, so no shortcut to print. */
+@media (pointer: coarse) {
+  .button--key { padding-inline: 18px; }
+  .button__key { display: none; }
+}
+
 /* =========================================================
    WINDOW: the floating Mac windows
    ========================================================= */
@@ -347,6 +416,89 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
 .window.is-dragging [data-drag-handle] { cursor: grabbing; }
 
 /* =========================================================
+   NOTE: a yellow Notes window (objects, case-study quotes)
+   ========================================================= */
+.note {
+  display: block;
+  overflow: hidden;
+  background: var(--note);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-note);
+  letter-spacing: 0;
+}
+
+.note__bar {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 10px;
+  background: var(--note-bar);
+}
+
+.note__light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.note__light--red { background: var(--light-red); }
+.note__light--yellow { background: var(--light-yellow); }
+.note__light--green { background: var(--light-green); }
+
+.note__title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--note-ink);
+}
+
+/* The small one, on the desk. */
+.note--small { border-radius: 8px; }
+.note--small .note__bar { height: 20px; gap: 5px; padding-inline: 8px; }
+.note--small .note__light { width: 7px; height: 7px; }
+
+.note__text {
+  display: block;
+  padding: 10px 12px 12px;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: normal;
+}
+
+/* =========================================================
+   TYPEWRITER: the caret and the text not typed yet
+   JS moves letters from __rest to [data-typewriter-done]
+   (js-hooks §9). Without JS everything is already typed.
+   ========================================================= */
+.typewriter__caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin: 0 0.04em -0.1em;
+  background: var(--caret);
+  animation: caret 1s steps(1) infinite;
+}
+
+/* The hero's caret only shows while that line is typing. */
+.typewriter__caret--live { display: none; }
+.is-typing .typewriter__caret--live { display: inline-block; }
+
+.typewriter__rest { color: var(--ink-ghost); }
+
+/* The hero keeps the untyped words invisible, holding their space. */
+.typewriter__rest--hidden { color: transparent; }
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* =========================================================
    HERO
    ========================================================= */
 .hero {
@@ -369,7 +521,6 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
   font-size: var(--text-statement);
   line-height: 1.2;
   letter-spacing: var(--tracking-tight);
-  color: #767676;
 }
 
 .hero__actions {
@@ -470,7 +621,7 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
 .object--cards { width: 128px; height: 82px; }
 .object--crayon { width: 100px; height: 100px; }
 .object--phone { width: 45px; height: 140px; }
-.object--paints { width: 118px; height: 103px; }
+.object--check { width: 88px; height: 124px; }
 
 /* Tooltip: CSS only, shows on hover and keyboard focus. */
 .object__tip {
@@ -496,6 +647,30 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
 }
 
 .object.is-dragging .object__tip { opacity: 0; }
+
+/* Notes on the objects: a small Notes window that opens on hover and
+   keyboard focus, telling what the object means to me. */
+.object__note {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 40;
+  width: 220px;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 8px;
+  transition: opacity 0.2s, translate 0.35s var(--ease-settle);
+}
+
+.object:hover .object__note,
+.object:focus-visible .object__note,
+.object.is-note-open .object__note {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.object.is-dragging .object__note { opacity: 0; }
 
 /* Wiggle when tapped (cube) or when the contact window opens (phone). */
 .object.is-ringing,
@@ -832,6 +1007,10 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
 
   .page { min-height: calc(100vh / var(--fit) - var(--sheet-top)); }
 
+  /* Case studies scroll like documents, so they never scale. */
+  .desktop:has(.page--case) { zoom: 1; }
+  .page--case { min-height: calc(100vh - var(--sheet-top)); }
+
   /* Stack and about float beside the sheet. */
   .page__widgets { display: contents; }
 
@@ -1127,14 +1306,15 @@ body.is-menu-open .page { box-shadow: var(--shadow-sheet-lifted); }
 
   .object { cursor: pointer; touch-action: auto; }
   .object:hover { translate: none; }
-  .object__tip { display: none; }
+  .object__tip,
+  .object__note { display: none; }
 
   .object--cube { width: 84px; height: 88px; }
   .object--cd { width: 88px; height: 88px; }
   .object--cards { width: 100px; height: 64px; }
   .object--crayon { width: 80px; height: 80px; }
   .object--phone { width: 32px; height: 100px; }
-  .object--paints { width: 96px; height: 84px; }
+  .object--check { width: 64px; height: 90px; }
 
   .desk__hint { display: none; }
 

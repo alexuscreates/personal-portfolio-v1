@@ -8,6 +8,18 @@ The HTML and CSS are done; the behavior is yours. This file is the contract betw
 - JS never sets `style.transform` or colors directly. If you need a new visual state, add a class or variable here and ask for the CSS.
 - Everything must work by keyboard. Every motion respects `prefers-reduced-motion: reduce`.
 
+## JS to-do
+
+- [x] Clock (§2)
+- [ ] Menu (§1)
+- [ ] Windows open and close (§3)
+- [ ] **Clicking outside a window closes it** (§3)
+- [ ] **Hero keys: W opens work, H says hi** (§3)
+- [ ] **Typing:** the hero intro types in on load, the case-study quotes type in as you scroll (§9)
+- [ ] Dragging (§4) and tilt (§5)
+- [ ] Small moments (§6), index cards (§7), case-study videos (§8)
+- [ ] Object notes on touch screens: a tap opens the note (§6)
+
 The behavior and timing to match is in the prototypes on the design canvas: https://claude.ai/artifact/7sxmcmYRzZnsJFaEzu2CBZ (board B · Windows, plus the mobile board).
 
 ---
@@ -67,6 +79,12 @@ CSS already handles: the lift (0.95 s), tilt, shadow, wash fade and the staggere
 
 **Close:** remove `is-open` (and `is-sheet-open`), return focus to the opener.
 **Escape:** close the frontmost open window; if none, close the menu.
+**Click outside:** a click that lands outside every open window closes the frontmost one (`!event.target.closest('[data-window]')`). Ignore clicks on an opener (`[data-window-open]`), and ignore the end of a drag, so moving a window doesn't close it. In sheet mode the `[data-scrim]` already does this.
+
+**Hero keys** (`[data-key]` on the two hero buttons, with `aria-keyshortcuts`):
+- On `keydown`, if `event.key.toLowerCase()` matches a `[data-key]` value, open that button's window, exactly like clicking it.
+- Skip it when a modifier is held (`metaKey`, `ctrlKey`, `altKey`), when focus is in an `input`, `textarea` or `[contenteditable]`, when the menu is open, or when that window is already open.
+- While the key is held, add `is-pressed` to the button so the keycap sinks; remove it on `keyup`.
 **Deep links:** on load, if `location.hash` is `#work` or `#contact`, open that window (case-study menus link to `../index.html#work`).
 
 CSS already handles: scale-in (0.7 s settle), scale-out (0.5 s), bottom-sheet slide (0.65 s), the scrim fade.
@@ -112,6 +130,7 @@ Reset all four to `0` on `pointerleave`, while dragging that object, while the m
 | --- | --- |
 | `[data-wiggle]` | The cube. On click (not drag): add `is-ringing`, remove it on `animationend`. |
 | `[data-ring]` | The desk phone and the phone in the contact sheet. When contact opens: add `is-ringing` after ~500 ms, remove on `animationend`. |
+| `[data-note]` | The cube, CD, crayon and guest check show a small Notes window on hover and keyboard focus (CSS). Touch screens have no hover: in window mode, on a tap (not a drag) toggle `is-note-open` on the object; remove it on the next tap anywhere. On phones (sheet mode) the notes stay hidden. |
 | `[data-copy]` | Copy button. `navigator.clipboard.writeText(el.dataset.copy)`. Swap `[data-copy-label]` to `Copied ✓` for 1.8 s (or `Press ⌘C` if it fails), and write the same text into `[data-copy-status]` (a polite live region) so screen readers hear it. |
 
 CSS already has the `ring` keyframes; reduced motion shortens them to nothing.
@@ -139,6 +158,26 @@ CSS already handles the fan, the swap transition, the clip moving to the front c
 | `[data-video-toggle]` | Remove `hidden`. On click, toggle play/pause; update `[data-video-toggle-label]` to `Pause` / `Play` and `aria-pressed`. |
 
 This satisfies WCAG 2.2.2 (anything that moves for more than 5 s can be paused).
+
+The process case study has **three** videos (two prototypes and the motion demo), so use `querySelectorAll` and find each toggle with `video.closest("figure").querySelector("[data-video-toggle]")`. Its videos use `preload="none"`, so they start when they scroll near. Pausing the ones off screen (IntersectionObserver) is a nice extra, not required.
+
+---
+
+## 9. Typing (hero and process case study)
+
+Two kinds, set by the attribute's value:
+- `data-typewriter="load"` (the hero statement, then the hero aside): types in on page load, no scroll needed. Type the statement first, then the aside. While a line types, add `is-typing` to its `[data-typewriter]` element: that shows its pink caret. Remove it when the line is done. The untyped words stay invisible (they only hold the space). Wait for the intro animation if there is one.
+- `data-typewriter` with no value (the case-study quotes): types in when it scrolls into view.
+
+Each `[data-typewriter]` holds a hidden full copy for screen readers and an `aria-hidden` copy that animates. By default the whole quote sits in `[data-typewriter-done]`, so nothing is lost without JS.
+
+| Hook | Do |
+| --- | --- |
+| `[data-typewriter]` | On load (`="load"`) or when it scrolls into view (IntersectionObserver, once), move the text from `[data-typewriter-done]` into `[data-typewriter-rest]` (shown in light gray), then move it back one character at a time, about 30 ms each. |
+| `[data-typewriter-done]` | Gets one more letter every tick. The pink caret sits right after it. |
+| `[data-typewriter-rest]` | Loses one letter every tick. Empty when typing is done. |
+
+With reduced motion on, do nothing: the full text is already there. The gray "not typed yet" text keeps the layout from jumping while it types.
 
 ---
 

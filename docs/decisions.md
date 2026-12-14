@@ -321,6 +321,21 @@ Each entry: **what** we chose, **why**, **what we traded off**, and a one-line *
 **Open:** verify role/year/link, replace placeholder copy, self-host the fonts.
 **Correction (same day):** I first gated the finalized layout behind `html.has-js`, so with `main.js` still empty the site showed the no-JS fallback (menu open, a long stacked page). Alexus caught it: the site must match the Windows board exactly. Now the board's design is the default; the fallback only loads inside `<noscript>` (`css/no-js.css`); `:target` opens the windows before any JS. The homepage scales as one 1440 × 900 composition (`zoom: var(--fit)`) so it never collides on smaller laptops. Removed the "(This menu is paper…)" note from the menu.
 
+### D-31 · Portfolio case study redesign: editorial, still a computer
+**Date:** 2026-12-13
+**Decision:** The "Everything Is a Layer" case study is redesigned in Figma (page "Case study v2") as a magazine layout that keeps the window theme. The brief is a flat `brief.md` window: it sits in the page flow and only its box-shadow suggests depth (no z-index, no absolute position), with the four goals in a 2 × 2 grid. v1 and the final design share one split window, both panes landscape. The two highlighted quotes are big and type in on scroll; the other two quotes are tilted yellow Notes windows with text wrapping around them. Two-photo moments are overlapping windows. Code is a dark terminal (snippet 1) and a TextEdit file (snippet 2).
+**Why:** a case study is read, not used, so it can be more editorial than the homepage. Keeping every visual inside a window ties it back to "everything is a layer", and using a different treatment for each kind of quote gives the page rhythm without adding new colors.
+**Tradeoff:** the typing quotes and the text wrap around the notes need JS and `shape-outside`. Reduced motion shows the full quote at once.
+**Interview answer:** "The homepage is a desktop you play with; the case study is a magazine you read. I kept the windows as the frame for every image, so it still feels like the same computer."
+**Built (same day):** `work/process-with-ai.html` rebuilt to the Figma page, styles added to `case-study.css` under "EDITORIAL" (`.page--editorial`), so Low End's styles are untouched. The white sheet keeps the desktop gradient visible on both sides, and big windows hang past the sheet edge onto it (`--bleed`, up to 80 px, only on wide screens). The prototype GIFs became looping MP4s with posters, using the same `data-video` pattern as Low End. Fix along the way: the homepage's `zoom: var(--fit)` was also shrinking case studies on short laptop screens; case pages now opt out (`.desktop:has(.page--case)`), since a document should scroll, not scale. The typed quotes are complete in the HTML; JS only animates them (js-hooks §9).
+
+### D-32 · Keyboard-key CTAs and Notes on the objects
+**Date:** 2026-12-14
+**Decision:** The hero CTAs are keyboard keys with their shortcut printed on them (W: see my work, H: say hi), chosen from six options on a lab page. The keys really work (js-hooks §3). The hero intro is one color and types in on load. The objects that aren't links (cube, CD, guest check) plus the crayon, now a link to my Neocities page, open a small yellow Notes window on hover and focus, telling what each object means to me. The guest check replaced the paint palette. The case-study Notes windows sit straight. "Low End" is now "Low End Magazine" everywhere on the site.
+**Why:** keys fit "it's a computer" better than generic pills, and a shortcut that actually works rewards people who notice it. The notes reuse the case study's Notes window, so the homepage and the case study share one component and one voice.
+**Tradeoff:** touch screens have no keys or hover: the letters hide on touch, and notes open on tap in window mode (JS to-do). Phones keep the plain labels.
+**Interview answer:** "The buttons are keys because the whole site is a desktop. Press W and the work window opens, so the metaphor isn't only visual."
+
 ### D-03 · JS hook convention (pending)
 - **Decision (proposed):** CSS styles use classes; JavaScript/GSAP targets `data-*` attributes (e.g. `data-reveal`, `data-split`). Styling and behavior never share a selector.
 - **Why:** I can restyle without breaking animations, and the handoff between Claude's HTML/CSS and my JS is explicit.

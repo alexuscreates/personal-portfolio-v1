@@ -5,6 +5,8 @@
      case-nav · case-header (title + meta) · case-cover
      (01) overview · (02) process · case-quote · (03) details
      (04) outcome · (In my words) · case-next
+   The process case study (.page--editorial) is a longer read,
+   laid out like a magazine: see "EDITORIAL" below.
    ========================================================= */
 
 .page--case {
@@ -339,4 +341,890 @@
   .page--case::before { inset-inline: 8px; }
   .case-section { margin-top: 48px; }
   .case-quote { margin-top: 56px; }
+}
+
+
+/* =========================================================
+   EDITORIAL: the process case study (page--editorial)
+   A magazine on the same desktop. Every image is a window;
+   the big ones break out of the sheet onto the gradient.
+   Blocks: case-intro · case-typed · case-chapter · case-text
+           case-columns · case-row · case-pair · case-split
+           case-aside · case-wrap · note · case-statement
+           case-takeaway · case-system · swatches · case-media
+           case-video · motion-list · case-mobile · compare
+           phone · case-code · code · lighthouse · takeaways
+   ========================================================= */
+
+.page--editorial {
+  --read: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);       /* 17 → 20px */
+  --read-lead: clamp(1.1875rem, 1rem + 0.6vw, 1.375rem);     /* 19 → 22px */
+  --chapter: clamp(2.25rem, 1.2rem + 3vw, 4rem);             /* 36 → 64px */
+  /* How far a window may hang past the sheet onto the desktop. */
+  --bleed: clamp(0px, (100vw - var(--sheet-max)) / 2 - 16px, 80px);
+  --break: calc(-1 * (var(--case-pad) + var(--bleed)));
+  --grid: repeat(12, minmax(0, 1fr));
+  padding-bottom: 120px;
+}
+
+.page--editorial strong { font-weight: 500; color: var(--ink); }
+
+/* Images inside windows fill the window, edge to edge. */
+.case-shot { margin: 0; }
+
+.case-shot__media {
+  width: 100%;
+  background: var(--placeholder);
+}
+
+/* Captions are long, so the title keeps clear of the lights
+   and trims itself on narrow windows. */
+.page--editorial .window__title {
+  display: block;
+  padding-inline: 68px;
+  overflow: hidden;
+  line-height: 30px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Intro ---------- */
+.case-intro {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: 0 var(--gutter);
+  padding: 72px 0 120px;
+}
+
+.case-intro__eyebrow {
+  grid-column: 1 / -1;
+  color: var(--ink-quiet);
+}
+
+.case-intro__title {
+  grid-column: 1 / -1;
+  margin: 12px 0 72px -0.04em;
+  font-size: clamp(3.5rem, 1rem + 13vw, 13.5rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.case-intro__meta {
+  grid-column: 1 / 5;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.case-intro__meta dt {
+  margin-bottom: 4px;
+  color: var(--ink-quiet);
+}
+
+.case-intro__lede {
+  grid-column: 6 / 13;
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+/* ---------- Typed quote ----------
+   The caret and the untyped text are shared (TYPEWRITER in
+   components.css). Without JS the whole quote shows. */
+.case-typed {
+  margin: 0;
+  padding: 120px 0 136px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.case-typed__label {
+  margin-bottom: 20px;
+  color: var(--ink-quiet);
+}
+
+.case-typed__text {
+  max-width: 17em;
+  margin-inline: auto;
+  font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-typed--side {
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.case-typed--side .case-typed__text {
+  max-width: none;
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+/* ---------- Chapters ---------- */
+.case-chapter { margin-top: 160px; }
+
+.case-chapter__head {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: 0 var(--gutter);
+  align-items: start;
+  margin-bottom: 64px;
+}
+
+.case-chapter__label {
+  grid-column: 1 / -1;
+  margin-bottom: 12px;
+  color: var(--ink-quiet);
+}
+
+.case-chapter__title {
+  grid-column: 1 / 12;
+  font-size: var(--chapter);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-chapter__head:has(.case-chapter__dek) .case-chapter__title { grid-column: 1 / 6; }
+
+.case-chapter__dek {
+  grid-column: 6 / 13;
+  padding-top: 0.6em;
+  font-size: var(--read-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Running text ---------- */
+.case-text {
+  font-size: var(--read);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.case-text--lead {
+  max-width: 34em;
+  font-size: var(--read-lead);
+  line-height: 1.5;
+}
+
+.case-text--placeholder {
+  margin-top: 80px;
+  color: var(--ink-quiet);
+}
+
+/* Two columns of text, side by side. */
+.case-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 64px;
+  font-size: var(--read);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.case-columns--answer { margin-top: 0; }
+
+.case-columns__answer {
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 1.875rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/* A small heading on the left, the story on the right. */
+.case-row {
+  display: grid;
+  grid-template-columns: var(--grid);
+  grid-template-rows: auto 1fr;
+  gap: 0 var(--gutter);
+  margin-top: 96px;
+}
+
+.case-row__tag {
+  grid-column: 1 / 5;
+  color: var(--ink-quiet);
+}
+
+.case-row__title {
+  grid-column: 1 / 5;
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.case-row__body {
+  grid-column: 6 / 13;
+  grid-row: 1 / 3;
+  font-size: var(--read);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.case-row--plain { grid-template-rows: auto; }
+.case-row--plain .case-row__body { grid-row: 1; }
+
+/* ---------- Windows that overlap a little ---------- */
+.case-pair {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: var(--gutter);
+  align-items: start;
+  margin-top: 72px;
+}
+
+.case-pair > :first-child { grid-column: 1 / 9; grid-row: 1; }
+
+.case-pair > :last-child {
+  grid-column: 6 / 13;
+  grid-row: 1;
+  margin-top: clamp(80px, 13vw, 190px);
+  margin-right: calc(-1 * var(--bleed));
+}
+
+.case-shot--wide { margin-top: 64px; }
+
+/* ---------- Split window: v1 beside the final ---------- */
+.case-split {
+  margin: 0 var(--break);
+}
+
+.case-split__panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  padding: 28px 32px 32px;
+}
+
+.case-split__pane {
+  position: relative;
+  margin: 0;
+}
+
+.case-split__pane + .case-split__pane::before {
+  content: "";
+  position: absolute;
+  inset: -12px auto -16px -32px;
+  width: 1px;
+  background: var(--chrome-line);
+}
+
+.case-split__label { margin-bottom: 12px; }
+
+.case-split__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--placeholder);
+  box-shadow: 0 0 0 1px var(--chrome-line);
+}
+
+/* ---------- A window with something beside it ---------- */
+.case-aside {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: var(--gutter);
+  align-items: start;
+  margin-top: 72px;
+}
+
+.case-aside__media { grid-column: 1 / 8; }
+.case-aside__quote { grid-column: 8 / 13; padding-left: 24px; }
+
+.case-aside--caption .case-aside__media { grid-column: 1 / 10; }
+
+.case-aside__note {
+  grid-column: 10 / 13;
+  padding: 40px 0 0 16px;
+  color: var(--ink-quiet);
+}
+
+.case-aside--text .case-aside__media { grid-column: 1 / 7; }
+.case-aside__body { grid-column: 7 / 13; padding-left: 32px; }
+
+/* ---------- Text that wraps around a note ---------- */
+.case-wrap {
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+.case-wrap::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.case-wrap__tag {
+  margin-bottom: 12px;
+  color: var(--ink-quiet);
+  letter-spacing: 0;
+}
+
+/* ---------- Notes on the case study ----------
+   The Notes window itself lives in components.css (NOTE). Here it
+   floats so the text wraps around it, sitting straight on the page. */
+.note--right {
+  float: right;
+  width: min(330px, 42%);
+  margin: -8px 0 28px 48px;
+  shape-outside: margin-box;
+}
+
+.note--wide { width: min(440px, 46%); }
+
+.note__quote {
+  margin: 0;
+  padding: 20px 22px 0;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.note__sign {
+  padding: 14px 22px 22px;
+  color: var(--note-ink);
+}
+
+/* ---------- Big statements ---------- */
+.case-statement__tag { margin-top: 140px; }
+
+.case-statement {
+  margin-top: 12px;
+  font-size: var(--chapter);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink-quiet);
+  text-wrap: balance;
+}
+
+.case-statement__mark {
+  font-style: normal;
+  color: var(--ink);
+  text-decoration: underline 0.1em var(--tab-pink);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.1em;
+}
+
+.case-takeaway {
+  margin-top: 140px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.case-takeaway__label {
+  margin-bottom: 20px;
+  color: var(--ink-quiet);
+}
+
+.case-takeaway__text {
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-takeaway__soft { color: var(--ink-quiet); }
+
+/* ---------- The system: text beside a window, alternating ---------- */
+.case-system {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: var(--gutter);
+  align-items: start;
+  margin-top: 120px;
+}
+
+.case-chapter__head + .case-system { margin-top: 0; }
+
+.case-system__text {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  display: grid;
+  gap: 1em;
+  font-size: var(--read-lead);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.case-system__media { grid-column: 7 / 13; grid-row: 1; }
+
+.case-system--flip .case-system__text { grid-column: 8 / 13; }
+.case-system--flip .case-system__media { grid-column: 1 / 7; }
+
+.case-system__lead {
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.case-system__specimen {
+  margin-top: 24px;
+  font-size: clamp(3.5rem, 2rem + 4vw, 6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.case-system__specimen-mono {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+/* Palette chips */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.swatch__chip {
+  display: block;
+  aspect-ratio: 92 / 140;
+  border-radius: var(--radius-window);
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px var(--chrome-line);
+}
+
+.swatch__name {
+  display: block;
+  margin-top: 10px;
+  color: var(--ink-quiet);
+}
+
+.swatches__gradient {
+  height: 40px;
+  margin-top: 28px;
+  border-radius: var(--radius-window);
+  background: linear-gradient(90deg, var(--sky) 0%, var(--lilac) 26%, var(--orchid) 60%, var(--peach) 100%);
+}
+
+.swatches__caption {
+  margin-top: 10px;
+  color: var(--ink-quiet);
+}
+
+/* ---------- Prototype videos ---------- */
+.case-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 72px;
+}
+
+.case-media__wide { grid-column: 1 / -1; }
+
+.case-video { position: relative; }
+
+.case-video__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgb(255 255 255 / 0.92);
+}
+
+/* ---------- Motion list: two columns, numbered ---------- */
+.motion-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 0 var(--gutter);
+  margin-top: 96px;
+}
+
+.motion-list__item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: baseline;
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--chrome-line);
+  font-size: var(--read);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.motion-list__index { color: var(--ink-quiet); }
+
+.motion-list code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+/* ---------- Mobile: what changes, and two phones ---------- */
+.case-mobile {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.case-mobile__text { grid-column: 1 / 8; }
+
+.case-mobile__phones {
+  grid-column: 8 / 13;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.compare {
+  width: 100%;
+  margin-top: 56px;
+  border-collapse: collapse;
+}
+
+.compare th {
+  padding-bottom: 10px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink-quiet);
+}
+
+.compare td {
+  padding: 18px 24px 26px 0;
+  border-top: 1px solid var(--ink);
+  vertical-align: top;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.compare td:first-child {
+  width: 45%;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--ink-quiet);
+}
+
+.phone { margin: 0; }
+.phone--lower { margin-top: 72px; }
+
+.phone__screen {
+  width: 100%;
+  border-radius: 30px;
+  box-shadow: var(--shadow-window);
+}
+
+.phone__caption {
+  margin-top: 14px;
+  color: var(--ink-quiet);
+}
+
+/* ---------- Code: a terminal and a TextEdit file ---------- */
+.case-subhead__label {
+  margin-top: 96px;
+  color: var(--ink-quiet);
+}
+
+.case-chapter__head + .case-subhead__label { margin-top: 0; }
+
+.case-subhead {
+  margin: 8px 0 48px;
+  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.case-code {
+  display: grid;
+  grid-template-columns: var(--grid);
+  align-items: start;
+}
+
+.case-code__main { grid-column: 1 / 9; grid-row: 1; }
+
+.case-code__second {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  margin-top: 250px;
+  margin-right: calc(-1 * var(--bleed));
+}
+
+.window--terminal { background: var(--terminal); }
+
+.window--terminal .window__bar {
+  background: var(--terminal-bar);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+
+.window--terminal .window__title { color: var(--terminal-dim); }
+
+.code {
+  margin: 0;
+  padding: 24px 28px 28px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.window--terminal .code { color: var(--terminal-ink); }
+
+.code__prompt { color: var(--tab-pink); }
+.code__comment { color: var(--ink-quiet); }
+.code__string { color: rgb(var(--plum)); }
+.code__keyword { color: var(--lilac); }
+
+.window--terminal .code__comment { color: var(--terminal-dim); }
+.window--terminal .code__string { color: var(--peach); }
+
+.code__cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: var(--terminal-ink);
+  animation: caret 1s steps(1) infinite;
+}
+
+/* ---------- Lighthouse ---------- */
+.lighthouse__scores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  padding: 48px 24px 32px;
+}
+
+.lighthouse__score {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  font-size: 1rem;
+}
+
+.lighthouse__gauge {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  aspect-ratio: 1;
+  border: 8px solid var(--chrome-line);
+  border-radius: 50%;
+  font-size: 2.25rem;
+  font-weight: 500;
+  color: var(--ink-quiet);
+}
+
+.lighthouse__caption {
+  padding: 0 24px 20px;
+  color: var(--ink-quiet);
+}
+
+/* ---------- Takeaways ---------- */
+.case-wrap--outcome .case-wrap__text { padding-top: 8px; }
+
+.takeaways {
+  margin-top: 120px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.takeaways__label {
+  color: var(--ink-quiet);
+}
+
+.takeaways__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.takeaways__index { color: var(--ink-quiet); }
+
+.takeaways__title {
+  margin: 10px 0 14px;
+  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.takeaways__text {
+  font-size: var(--read);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- Next case study, set big ---------- */
+.case-next--display { margin-top: 160px; }
+
+.case-next--display .case-next__title {
+  font-size: clamp(3rem, 1.5rem + 5vw, 8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* ---------- BRIEF: a flat window ----------
+   Not a real window: it sits in the flow (no position, no z-index,
+   no drag). Only the shadow suggests depth. */
+.window--flat {
+  box-shadow: var(--shadow-flat);
+  transform: none;
+}
+
+.brief__body { padding: clamp(28px, 4vw, 56px) clamp(24px, 5vw, 64px) clamp(32px, 4vw, 48px); }
+
+.brief__heading {
+  margin-bottom: 28px;
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.brief__heading--sub {
+  margin: 48px 0 24px;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+}
+
+.brief__hash { color: var(--ink-ghost); }
+
+.brief__facts {
+  display: grid;
+  gap: 10px;
+  font-size: var(--read);
+  line-height: 1.5;
+}
+
+.brief__fact {
+  display: grid;
+  grid-template-columns: 12.5rem 1fr;
+}
+
+.brief__fact dt { color: var(--ink-quiet); }
+
+.brief__goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+
+.brief__goal {
+  padding: 18px 40px 40px 0;
+  border-top: 1px solid var(--ink);
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.brief__index {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ink-quiet);
+  letter-spacing: 0;
+}
+
+/* ---------- Editorial: tablet ---------- */
+@media (max-width: 899px) {
+  .case-intro { padding: 40px 0 80px; }
+  .case-intro__title { margin-bottom: 48px; }
+
+  .case-intro__meta,
+  .case-intro__lede,
+  .case-chapter__title,
+  .case-chapter__head:has(.case-chapter__dek) .case-chapter__title,
+  .case-chapter__dek,
+  .case-row__tag,
+  .case-row__title,
+  .case-row__body,
+  .case-aside__media,
+  .case-aside--caption .case-aside__media,
+  .case-aside--text .case-aside__media,
+  .case-aside__quote,
+  .case-aside__note,
+  .case-aside__body,
+  .case-system__text,
+  .case-system__media,
+  .case-system--flip .case-system__text,
+  .case-system--flip .case-system__media,
+  .case-mobile__text,
+  .case-mobile__phones { grid-column: 1 / -1; }
+
+  .case-intro__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 40px; }
+
+  .case-chapter { margin-top: 112px; }
+  .case-chapter__head { margin-bottom: 40px; }
+  .case-chapter__dek { padding-top: 16px; }
+
+  .case-row { grid-template-rows: auto; margin-top: 72px; }
+  .case-row__body { grid-row: auto; margin-top: 16px; }
+
+  .case-aside__quote,
+  .case-aside__body { padding: 8px 0 0; }
+  .case-aside__note { display: none; }
+
+  .case-system { margin-top: 88px; }
+  .case-system__text,
+  .case-system__media { grid-row: auto; }
+  .case-system--flip .case-system__media { order: 2; }
+
+  .case-pair > :first-child { grid-column: 1 / 11; }
+  .case-pair > :last-child { grid-column: 3 / 13; grid-row: 2; margin: -48px 0 0; }
+
+  .case-code__main { grid-column: 1 / 12; }
+  .case-code__second { grid-column: 2 / 13; grid-row: 2; margin: -48px 0 0; }
+
+  .case-mobile__phones { max-width: 520px; margin-top: 48px; }
+
+  .motion-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .takeaways__list { grid-template-columns: 1fr; gap: 28px; }
+  .lighthouse__scores { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+}
+
+/* ---------- Editorial: phone ---------- */
+@media (max-width: 767px) {
+  .case-typed { padding: 72px 0 88px; }
+  .case-chapter { margin-top: 88px; }
+
+  .case-columns { grid-template-columns: 1fr; gap: 16px; }
+
+  .case-split__panes { grid-template-columns: 1fr; gap: 32px; padding: 20px; }
+  .case-split__pane + .case-split__pane::before { inset: -16px 0 auto; width: auto; height: 1px; }
+
+  .case-media { grid-template-columns: 1fr; }
+
+  .note--right,
+  .note--wide {
+    float: none;
+    width: auto;
+    margin: 0 0 32px;
+  }
+
+  .brief__facts .brief__fact { grid-template-columns: 1fr; }
+  .brief__goals { grid-template-columns: 1fr; }
+
+  .compare td { padding-right: 12px; font-size: 1.0625rem; }
+  .compare td:first-child { font-size: 1rem; }
+
+  .case-statement__tag,
+  .case-takeaway { margin-top: 96px; }
 }

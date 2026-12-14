@@ -46,6 +46,17 @@
   --card-rule: #ee8a8a;
   --card-lines: rgb(96 120 190 / 0.2);
 
+  /* Case study extras: Notes windows, the typing caret, the terminal */
+  --note: #ffea8c;
+  --note-bar: #f8d860;
+  --note-ink: #3c300a;
+  --caret: #e05e8c;
+  --ink-ghost: #cdcdcd;        /* decorative only: text not typed yet */
+  --terminal: #1e1b22;
+  --terminal-bar: #2c2830;
+  --terminal-ink: #ece8f0;
+  --terminal-dim: #8c8694;
+
   /* Shadows are plum, never grey */
   --plum: 74 31 79;
   --shadow-window:
@@ -60,6 +71,8 @@
     0 -30px 60px -16px rgb(var(--plum) / 0.34);
   --shadow-card: 0 26px 44px -16px rgb(var(--plum) / 0.32), 0 2px 4px rgb(var(--plum) / 0.08);
   --shadow-card-back: 0 12px 24px -12px rgb(var(--plum) / 0.24);
+  --shadow-flat: 0 0 0 1px rgb(0 0 0 / 0.06), 0 14px 32px -12px rgb(var(--plum) / 0.2);
+  --shadow-note: 0 1px 2px rgb(90 60 20 / 0.1), 0 18px 28px -10px rgb(90 60 20 / 0.26);
   --drop-rest: drop-shadow(0 2px 3px rgb(var(--plum) / 0.14));
   --drop-lifted: drop-shadow(0 26px 22px rgb(var(--plum) / 0.3));
 

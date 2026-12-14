@@ -102,11 +102,20 @@
 
       <!-- ===================== Hero ===================== -->
       <section class="hero" aria-labelledby="hero-title">
-        <h1 class="hero__statement" id="hero-title">I’m Alexus, a creative developer who builds tasteful, motion-rich websites for studios and agencies.</h1>
-        <p class="hero__aside">I’m keen on grids, good type and the small moments that make a site feel alive.</p>
+        <!-- Typed in on load (js-hooks §9). Screen readers get the hidden full copy;
+             without JS the words are already all there. -->
+        <h1 class="hero__statement" id="hero-title" data-typewriter="load">
+          <span class="visually-hidden">I’m Alexus, a creative developer who builds tasteful, motion-rich websites for studios and agencies.</span>
+          <span aria-hidden="true"><span data-typewriter-done>I’m Alexus, a creative developer who builds tasteful, motion-rich websites for studios and agencies.</span><span class="typewriter__caret typewriter__caret--live"></span><span class="typewriter__rest typewriter__rest--hidden" data-typewriter-rest></span></span>
+        </h1>
+        <p class="hero__aside" data-typewriter="load">
+          <span class="visually-hidden">I’m keen on grids, good type and the small moments that make a site feel alive.</span>
+          <span aria-hidden="true"><span data-typewriter-done>I’m keen on grids, good type and the small moments that make a site feel alive.</span><span class="typewriter__caret typewriter__caret--live"></span><span class="typewriter__rest typewriter__rest--hidden" data-typewriter-rest></span></span>
+        </p>
+        <!-- Keys: W opens work, H says hi (js-hooks §3). -->
         <div class="hero__actions">
-          <a class="button button--primary" href="#work" data-window-open="work">See my work →</a>
-          <a class="button button--secondary" href="#contact" data-window-open="contact">Say hi ↗</a>
+          <a class="button button--key button--key-dark" href="#work" data-window-open="work" data-key="w" aria-keyshortcuts="w">See my work <kbd class="button__key" aria-hidden="true">W</kbd></a>
+          <a class="button button--key" href="#contact" data-window-open="contact" data-key="h" aria-keyshortcuts="h">Say hi <kbd class="button__key" aria-hidden="true">H</kbd></a>
         </div>
       </section>
 
@@ -115,16 +124,23 @@
         <p class="desk__heading label" aria-hidden="true"><span>(On my desk)</span><span>Swipe →</span></p>
         <ul class="desk__list">
           <li class="desk__item">
-            <button class="object object--cube" type="button" aria-label="Pink Rubik’s cube" aria-describedby="tip-cube" data-draggable data-tilt data-wiggle>
+            <button class="object object--cube" type="button" aria-label="Pink Rubik’s cube" aria-describedby="note-cube" data-note data-draggable data-tilt data-wiggle>
               <img class="object__img" src="assets/objects/cube.webp" alt="" width="112" height="117">
-              <span class="object__tip label" role="tooltip" id="tip-cube">I like problems that end with a satisfying click.</span>
+              <span class="note note--small object__note" role="tooltip" id="note-cube">
+                <span class="note__bar" aria-hidden="true"><span class="note__light note__light--red"></span><span class="note__light note__light--yellow"></span><span class="note__light note__light--green"></span><span class="note__title">Notes</span></span>
+                <span class="note__text">I get fulfillment from solving complex problems: one turn at a time, until every side finally clicks into place.</span>
+              </span>
             </button>
             <span class="desk__label label">Cube</span>
           </li>
           <li class="desk__item">
-            <div class="object object--cd" data-draggable data-tilt>
+            <button class="object object--cd" type="button" aria-label="A burned CD" aria-describedby="note-cd" data-note data-draggable data-tilt>
               <img class="object__img" src="assets/objects/cd.webp" alt="" width="116" height="116">
-            </div>
+              <span class="note note--small object__note" role="tooltip" id="note-cd">
+                <span class="note__bar" aria-hidden="true"><span class="note__light note__light--red"></span><span class="note__light note__light--yellow"></span><span class="note__light note__light--green"></span><span class="note__title">Notes</span></span>
+                <span class="note__text">My love for music started in the early 2000s. It still shapes how I build: rhythm, timing and knowing when to let something breathe.</span>
+              </span>
+            </button>
             <span class="desk__label label">CD-R</span>
           </li>
           <li class="desk__item desk__item--link">
@@ -135,11 +151,17 @@
             </a>
             <span class="desk__label label" aria-hidden="true">Index cards → work</span>
           </li>
-          <li class="desk__item">
-            <div class="object object--crayon" data-draggable data-tilt>
+          <li class="desk__item desk__item--link">
+            <!-- TODO: swap in my Neocities page's address. -->
+            <a class="object object--crayon" href="https://neocities.org/" target="_blank" rel="noopener" aria-describedby="note-crayon" data-note data-draggable data-tilt>
               <img class="object__img" src="assets/objects/crayon.webp" alt="" width="100" height="100">
-            </div>
-            <span class="desk__label label">Crayon</span>
+              <span class="visually-hidden">Crayon: visit my Neocities page (opens in a new tab)</span>
+              <span class="note note--small object__note" role="tooltip" id="note-crayon">
+                <span class="note__bar" aria-hidden="true"><span class="note__light note__light--red"></span><span class="note__light note__light--yellow"></span><span class="note__light note__light--green"></span><span class="note__title">Notes</span></span>
+                <span class="note__text">I stay in tune with my childlike creativity: play first, polish later. My Neocities page is where that side lives. Open it ↗</span>
+              </span>
+            </a>
+            <span class="desk__label label" aria-hidden="true">Crayon → Neocities</span>
           </li>
           <li class="desk__item desk__item--link">
             <a class="object object--phone" href="#contact" data-window-open="contact" data-draggable data-tilt data-ring>
@@ -150,13 +172,17 @@
             <span class="desk__label label" aria-hidden="true">Phone → say hi</span>
           </li>
           <li class="desk__item">
-            <div class="object object--paints" data-draggable data-tilt>
-              <img class="object__img" src="assets/objects/paints.webp" alt="" width="118" height="103">
-            </div>
-            <span class="desk__label label">Paints</span>
+            <button class="object object--check" type="button" aria-label="A diner guest check" aria-describedby="note-check" data-note data-draggable data-tilt>
+              <img class="object__img" src="assets/objects/check.webp" alt="" width="88" height="124">
+              <span class="note note--small object__note" role="tooltip" id="note-check">
+                <span class="note__bar" aria-hidden="true"><span class="note__light note__light--red"></span><span class="note__light note__light--yellow"></span><span class="note__light note__light--green"></span><span class="note__title">Notes</span></span>
+                <span class="note__text">My journey from waitress to self-taught developer. Serving tables taught me to listen closely, juggle many orders at once and stay calm when it gets busy.</span>
+              </span>
+            </button>
+            <span class="desk__label label">Guest check</span>
           </li>
         </ul>
-        <p class="desk__hint label">(Drag the objects · the cards and the phone open windows)</p>
+        <p class="desk__hint label">(Drag the objects · hover them for their story)</p>
       </section>
 
       <!-- ===================== Widgets: float beside the page on desktop ===================== -->
@@ -242,7 +268,7 @@
                     <span class="index-card__meta">(Editorial web) 2025</span>
                   </div>
                   <h3 class="index-card__title">
-                    <a class="index-card__link" href="work/low-end.html">Low End</a>
+                    <a class="index-card__link" href="work/low-end.html">Low End Magazine</a>
                   </h3>
                   <p class="index-card__desc">A magazine site for Brooklyn’s underground hip hop scene: loud type, grain, a horizontal graffiti wall.</p>
                   <span class="index-card__cta" aria-hidden="true">Open case study →</span>

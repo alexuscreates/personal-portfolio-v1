@@ -49,4 +49,5 @@ html .window__grabber { display: none; }
 html .index-card.is-back .index-card__cta { opacity: 1; }
 html .index-card.is-back .index-card__hint { display: none; }
 
-html .case-cover__toggle { display: none; }
+html .case-cover__toggle,
+html .case-video__toggle { display: none; }
